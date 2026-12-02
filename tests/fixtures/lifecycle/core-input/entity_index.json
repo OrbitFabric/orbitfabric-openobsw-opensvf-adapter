@@ -1,0 +1,398 @@
+{
+  "boundaries": {
+    "contains_dependency_graph": false,
+    "contains_entity_index": true,
+    "contains_entity_records": true,
+    "contains_ground_behavior": false,
+    "contains_plugin_api": false,
+    "contains_relationship_graph": false,
+    "contains_relationship_manifest": false,
+    "contains_runtime_behavior": false,
+    "contains_source_locations": false,
+    "contains_studio_api": false,
+    "contains_yaml_ast": false,
+    "core_derived_report": true,
+    "read_only": true,
+    "source_of_truth": "mission_model"
+  },
+  "counts": {
+    "domains": {
+      "autonomous_actions": 0,
+      "command_sources": 0,
+      "commandability_rules": 0,
+      "commands": 1,
+      "contact_profiles": 0,
+      "contact_windows": 0,
+      "data_products": 0,
+      "downlink_flows": 0,
+      "events": 2,
+      "faults": 1,
+      "link_profiles": 0,
+      "mode_transitions": 0,
+      "modes": 3,
+      "packets": 1,
+      "payloads": 0,
+      "policies": 0,
+      "recovery_intents": 0,
+      "spacecraft": 1,
+      "subsystems": 2,
+      "telemetry": 1
+    },
+    "total_entities": 12
+  },
+  "domains": [
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Spacecraft",
+      "entity_count": 1,
+      "id": "spacecraft",
+      "indexed": true,
+      "model_count": 1,
+      "present": true,
+      "required": true,
+      "source_file": "spacecraft.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Subsystems",
+      "entity_count": 2,
+      "id": "subsystems",
+      "indexed": true,
+      "model_count": 2,
+      "present": true,
+      "required": true,
+      "source_file": "subsystems.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Modes",
+      "entity_count": 3,
+      "id": "modes",
+      "indexed": true,
+      "model_count": 3,
+      "present": true,
+      "required": true,
+      "source_file": "modes.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Mode Transitions",
+      "entity_count": 0,
+      "id": "mode_transitions",
+      "indexed": false,
+      "model_count": 2,
+      "present": true,
+      "required": true,
+      "source_file": "modes.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Telemetry",
+      "entity_count": 1,
+      "id": "telemetry",
+      "indexed": true,
+      "model_count": 1,
+      "present": true,
+      "required": true,
+      "source_file": "telemetry.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Commands",
+      "entity_count": 1,
+      "id": "commands",
+      "indexed": true,
+      "model_count": 1,
+      "present": true,
+      "required": true,
+      "source_file": "commands.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Events",
+      "entity_count": 2,
+      "id": "events",
+      "indexed": true,
+      "model_count": 2,
+      "present": true,
+      "required": true,
+      "source_file": "events.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Faults",
+      "entity_count": 1,
+      "id": "faults",
+      "indexed": true,
+      "model_count": 1,
+      "present": true,
+      "required": true,
+      "source_file": "faults.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Packets",
+      "entity_count": 1,
+      "id": "packets",
+      "indexed": true,
+      "model_count": 1,
+      "present": true,
+      "required": true,
+      "source_file": "packets.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Policies",
+      "entity_count": 0,
+      "id": "policies",
+      "indexed": false,
+      "model_count": 1,
+      "present": true,
+      "required": true,
+      "source_file": "policies.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Payloads",
+      "entity_count": 0,
+      "id": "payloads",
+      "indexed": true,
+      "model_count": 0,
+      "present": false,
+      "required": false,
+      "source_file": "payloads.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Data Products",
+      "entity_count": 0,
+      "id": "data_products",
+      "indexed": true,
+      "model_count": 0,
+      "present": false,
+      "required": false,
+      "source_file": "data_products.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Contact Profiles",
+      "entity_count": 0,
+      "id": "contact_profiles",
+      "indexed": true,
+      "model_count": 0,
+      "present": false,
+      "required": false,
+      "source_file": "contacts.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Link Profiles",
+      "entity_count": 0,
+      "id": "link_profiles",
+      "indexed": true,
+      "model_count": 0,
+      "present": false,
+      "required": false,
+      "source_file": "contacts.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Contact Windows",
+      "entity_count": 0,
+      "id": "contact_windows",
+      "indexed": true,
+      "model_count": 0,
+      "present": false,
+      "required": false,
+      "source_file": "contacts.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Downlink Flows",
+      "entity_count": 0,
+      "id": "downlink_flows",
+      "indexed": true,
+      "model_count": 0,
+      "present": false,
+      "required": false,
+      "source_file": "contacts.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Command Sources",
+      "entity_count": 0,
+      "id": "command_sources",
+      "indexed": true,
+      "model_count": 0,
+      "present": false,
+      "required": false,
+      "source_file": "commandability.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Commandability Rules",
+      "entity_count": 0,
+      "id": "commandability_rules",
+      "indexed": true,
+      "model_count": 0,
+      "present": false,
+      "required": false,
+      "source_file": "commandability.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Autonomous Actions",
+      "entity_count": 0,
+      "id": "autonomous_actions",
+      "indexed": true,
+      "model_count": 0,
+      "present": false,
+      "required": false,
+      "source_file": "commandability.yaml"
+    },
+    {
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Recovery Intents",
+      "entity_count": 0,
+      "id": "recovery_intents",
+      "indexed": true,
+      "model_count": 0,
+      "present": false,
+      "required": false,
+      "source_file": "commandability.yaml"
+    }
+  ],
+  "entities": [
+    {
+      "display_name": "OpenOBSW/OpenSVF Adapter Lifecycle Fixture",
+      "domain": "spacecraft",
+      "entity_type": "spacecraft",
+      "id": "openobsw-opensvf-lifecycle",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "spacecraft.yaml"
+    },
+    {
+      "display_name": "Electrical Power System",
+      "domain": "subsystems",
+      "entity_type": "subsystem",
+      "id": "eps",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "subsystems.yaml"
+    },
+    {
+      "display_name": "On-Board Computer",
+      "domain": "subsystems",
+      "entity_type": "subsystem",
+      "id": "obc",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "subsystems.yaml"
+    },
+    {
+      "display_name": "BOOT",
+      "domain": "modes",
+      "entity_type": "mode",
+      "id": "BOOT",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "modes.yaml"
+    },
+    {
+      "display_name": "NOMINAL",
+      "domain": "modes",
+      "entity_type": "mode",
+      "id": "NOMINAL",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "modes.yaml"
+    },
+    {
+      "display_name": "SAFE",
+      "domain": "modes",
+      "entity_type": "mode",
+      "id": "SAFE",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "modes.yaml"
+    },
+    {
+      "display_name": "OBC Bus Voltage",
+      "domain": "telemetry",
+      "entity_type": "telemetry",
+      "id": "eps.obc.bus_voltage_mv",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "telemetry.yaml"
+    },
+    {
+      "display_name": "obc.ping",
+      "domain": "commands",
+      "entity_type": "command",
+      "id": "obc.ping",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "commands.yaml"
+    },
+    {
+      "display_name": "eps.voltage_out_of_bounds",
+      "domain": "events",
+      "entity_type": "event",
+      "id": "eps.voltage_out_of_bounds",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "events.yaml"
+    },
+    {
+      "display_name": "obc.ping_requested",
+      "domain": "events",
+      "entity_type": "event",
+      "id": "obc.ping_requested",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "events.yaml"
+    },
+    {
+      "display_name": "eps.voltage_out_of_bounds_fault",
+      "domain": "faults",
+      "entity_type": "fault",
+      "id": "eps.voltage_out_of_bounds_fault",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "faults.yaml"
+    },
+    {
+      "display_name": "OBC Housekeeping Packet",
+      "domain": "packets",
+      "entity_type": "packet",
+      "id": "obc_hk",
+      "present": true,
+      "provenance": "loaded_mission_model",
+      "required_domain": true,
+      "source_file": "packets.yaml"
+    }
+  ],
+  "index_version": "0.1",
+  "kind": "orbitfabric.entity_index",
+  "mission": {
+    "id": "openobsw-opensvf-lifecycle",
+    "model_version": "0.1.0",
+    "name": "OpenOBSW/OpenSVF Adapter Lifecycle Fixture"
+  },
+  "orbitfabric_version": "1.2.0",
+  "source": {
+    "mission_dir": "tests/fixtures/lifecycle/mission"
+  }
+}

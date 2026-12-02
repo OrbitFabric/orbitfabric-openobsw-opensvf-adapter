@@ -1,0 +1,64 @@
+{
+  "input_set_sha256": "c43c34d1c0698b54ed58707f0565f7df79f4eb450c8367c607fff1ae2697449b",
+  "input_set_version": "0.1-candidate",
+  "kind": "orbitfabric.integration_input_set",
+  "lint_result": "passed",
+  "load_result": "loaded",
+  "mission": {
+    "id": "openobsw-opensvf-lifecycle",
+    "model_version": "0.1.0"
+  },
+  "orbitfabric_version": "1.2.0",
+  "surfaces": [
+    {
+      "format_version": "0.1",
+      "kind": "orbitfabric.entity_index",
+      "path": "entity_index.json",
+      "requirement": "required",
+      "role": "entity_index",
+      "sha256": "9f5f79468cbd53e2712fc15f36bdabe09874e5cd1b63612efb373303e622d1d7",
+      "status": "available",
+      "unavailable_reason": null
+    },
+    {
+      "format_version": "v1",
+      "kind": "orbitfabric-lint",
+      "path": "lint_report.json",
+      "requirement": "required",
+      "role": "lint_report",
+      "sha256": "d84a3960ddfab5d17b15361cf37711ce47150a3a3d632b882bfb02471c6d662d",
+      "status": "available",
+      "unavailable_reason": null
+    },
+    {
+      "format_version": "0.1-candidate",
+      "kind": "orbitfabric.mission_snapshot",
+      "path": "mission_snapshot.json",
+      "requirement": "required",
+      "role": "mission_snapshot",
+      "sha256": "3cc8aef7c247a1ef0f5513c6a3ed4e8a0b7189fb9fd677791eca76af38385d36",
+      "status": "available",
+      "unavailable_reason": null
+    },
+    {
+      "format_version": "0.1",
+      "kind": "orbitfabric.model_summary",
+      "path": "model_summary.json",
+      "requirement": "companion",
+      "role": "model_summary",
+      "sha256": "616470a59e018ef06b178ace85ad79119f514ca518b5e9852248c4bc3f66b493",
+      "status": "available",
+      "unavailable_reason": null
+    },
+    {
+      "format_version": "0.1-candidate",
+      "kind": "orbitfabric.relationship_manifest",
+      "path": "relationship_manifest.json",
+      "requirement": "required",
+      "role": "relationship_manifest",
+      "sha256": "363abc009a78597d64c0d11035e36964f472f062f81e17ff7e2894b7b056299b",
+      "status": "available",
+      "unavailable_reason": null
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -57,8 +58,8 @@ def main():
     fixture = ROOT / 'tests/fixtures/lifecycle'
     profile = ROOT / 'examples/profile.yaml'
     scenario = fixture / 'scenarios/ping_verification.yaml'
-    run('core-export', 'orbitfabric', 'export', 'integration-input-set', fixture / 'mission',
-        '--output-dir', W / 'core')
+    # Use the portable historical input; live Core export is covered by the native job.
+    shutil.copytree(fixture / 'core-input', W / 'core')
     core = W / 'core/integration_input_manifest.json'
     before = inv(W / 'core')
     admitted = json.loads((ROOT / '.github/dependencies/historical-positive-inventory.json').read_text())

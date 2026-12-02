@@ -1,0 +1,298 @@
+{
+  "boundaries": {
+    "contains_dependency_graph": false,
+    "contains_entity_index": false,
+    "contains_entity_records": false,
+    "contains_ground_behavior": false,
+    "contains_plugin_api": false,
+    "contains_relationship_graph": false,
+    "contains_relationship_manifest": true,
+    "contains_relationship_records": true,
+    "contains_runtime_behavior": false,
+    "contains_source_locations": false,
+    "contains_studio_api": false,
+    "contains_yaml_ast": false,
+    "core_derived_report": true,
+    "read_only": true,
+    "source_of_truth": "mission_model"
+  },
+  "counts": {
+    "relationship_types": {
+      "command_emits_event": 1,
+      "command_targets_subsystem": 1,
+      "event_sourced_from_subsystem": 2,
+      "fault_emits_event": 1,
+      "fault_observes_telemetry": 1,
+      "fault_recovery_targets_mode": 1,
+      "fault_sourced_from_subsystem": 1,
+      "packet_includes_telemetry": 1,
+      "telemetry_sourced_from_subsystem": 1
+    },
+    "total_relationships": 10
+  },
+  "derivation_policy": {
+    "forbids_downstream_assumptions": true,
+    "forbids_naming_heuristics": true,
+    "forbids_raw_yaml_scanning": true,
+    "references_entity_index_entities": true,
+    "requires_explicit_loaded_mission_model_fields": true
+  },
+  "kind": "orbitfabric.relationship_manifest",
+  "manifest_version": "0.1-candidate",
+  "mission": {
+    "id": "openobsw-opensvf-lifecycle",
+    "model_version": "0.1.0",
+    "name": "OpenOBSW/OpenSVF Adapter Lifecycle Fixture"
+  },
+  "orbitfabric_version": "1.2.0",
+  "relationship_types": [
+    {
+      "derived_from": {
+        "model_field": "commands[].emits"
+      },
+      "display_name": "Command emits event",
+      "from_domain": "commands",
+      "relationship_count": 1,
+      "relationship_type": "command_emits_event",
+      "to_domain": "events"
+    },
+    {
+      "derived_from": {
+        "model_field": "commands[].target"
+      },
+      "display_name": "Command targets subsystem",
+      "from_domain": "commands",
+      "relationship_count": 1,
+      "relationship_type": "command_targets_subsystem",
+      "to_domain": "subsystems"
+    },
+    {
+      "derived_from": {
+        "model_field": "events[].source"
+      },
+      "display_name": "Event sourced from subsystem",
+      "from_domain": "events",
+      "relationship_count": 2,
+      "relationship_type": "event_sourced_from_subsystem",
+      "to_domain": "subsystems"
+    },
+    {
+      "derived_from": {
+        "model_field": "faults[].emits"
+      },
+      "display_name": "Fault emits event",
+      "from_domain": "faults",
+      "relationship_count": 1,
+      "relationship_type": "fault_emits_event",
+      "to_domain": "events"
+    },
+    {
+      "derived_from": {
+        "model_field": "faults[].condition.telemetry"
+      },
+      "display_name": "Fault observes telemetry",
+      "from_domain": "faults",
+      "relationship_count": 1,
+      "relationship_type": "fault_observes_telemetry",
+      "to_domain": "telemetry"
+    },
+    {
+      "derived_from": {
+        "model_field": "faults[].recovery.mode_transition"
+      },
+      "display_name": "Fault recovery targets mode",
+      "from_domain": "faults",
+      "relationship_count": 1,
+      "relationship_type": "fault_recovery_targets_mode",
+      "to_domain": "modes"
+    },
+    {
+      "derived_from": {
+        "model_field": "faults[].source"
+      },
+      "display_name": "Fault sourced from subsystem",
+      "from_domain": "faults",
+      "relationship_count": 1,
+      "relationship_type": "fault_sourced_from_subsystem",
+      "to_domain": "subsystems"
+    },
+    {
+      "derived_from": {
+        "model_field": "packets[].telemetry"
+      },
+      "display_name": "Packet includes telemetry",
+      "from_domain": "packets",
+      "relationship_count": 1,
+      "relationship_type": "packet_includes_telemetry",
+      "to_domain": "telemetry"
+    },
+    {
+      "derived_from": {
+        "model_field": "telemetry[].source"
+      },
+      "display_name": "Telemetry sourced from subsystem",
+      "from_domain": "telemetry",
+      "relationship_count": 1,
+      "relationship_type": "telemetry_sourced_from_subsystem",
+      "to_domain": "subsystems"
+    }
+  ],
+  "relationships": [
+    {
+      "derived_from": {
+        "model_field": "commands[].emits"
+      },
+      "from": {
+        "domain": "commands",
+        "id": "obc.ping"
+      },
+      "relationship_id": "commands:obc.ping->command_emits_event:events:obc.ping_requested",
+      "relationship_type": "command_emits_event",
+      "to": {
+        "domain": "events",
+        "id": "obc.ping_requested"
+      }
+    },
+    {
+      "derived_from": {
+        "model_field": "commands[].target"
+      },
+      "from": {
+        "domain": "commands",
+        "id": "obc.ping"
+      },
+      "relationship_id": "commands:obc.ping->command_targets_subsystem:subsystems:obc",
+      "relationship_type": "command_targets_subsystem",
+      "to": {
+        "domain": "subsystems",
+        "id": "obc"
+      }
+    },
+    {
+      "derived_from": {
+        "model_field": "events[].source"
+      },
+      "from": {
+        "domain": "events",
+        "id": "eps.voltage_out_of_bounds"
+      },
+      "relationship_id": "events:eps.voltage_out_of_bounds->event_sourced_from_subsystem:subsystems:eps",
+      "relationship_type": "event_sourced_from_subsystem",
+      "to": {
+        "domain": "subsystems",
+        "id": "eps"
+      }
+    },
+    {
+      "derived_from": {
+        "model_field": "events[].source"
+      },
+      "from": {
+        "domain": "events",
+        "id": "obc.ping_requested"
+      },
+      "relationship_id": "events:obc.ping_requested->event_sourced_from_subsystem:subsystems:obc",
+      "relationship_type": "event_sourced_from_subsystem",
+      "to": {
+        "domain": "subsystems",
+        "id": "obc"
+      }
+    },
+    {
+      "derived_from": {
+        "model_field": "faults[].emits"
+      },
+      "from": {
+        "domain": "faults",
+        "id": "eps.voltage_out_of_bounds_fault"
+      },
+      "relationship_id": "faults:eps.voltage_out_of_bounds_fault->fault_emits_event:events:eps.voltage_out_of_bounds",
+      "relationship_type": "fault_emits_event",
+      "to": {
+        "domain": "events",
+        "id": "eps.voltage_out_of_bounds"
+      }
+    },
+    {
+      "derived_from": {
+        "model_field": "faults[].condition.telemetry"
+      },
+      "from": {
+        "domain": "faults",
+        "id": "eps.voltage_out_of_bounds_fault"
+      },
+      "relationship_id": "faults:eps.voltage_out_of_bounds_fault->fault_observes_telemetry:telemetry:eps.obc.bus_voltage_mv",
+      "relationship_type": "fault_observes_telemetry",
+      "to": {
+        "domain": "telemetry",
+        "id": "eps.obc.bus_voltage_mv"
+      }
+    },
+    {
+      "derived_from": {
+        "model_field": "faults[].recovery.mode_transition"
+      },
+      "from": {
+        "domain": "faults",
+        "id": "eps.voltage_out_of_bounds_fault"
+      },
+      "relationship_id": "faults:eps.voltage_out_of_bounds_fault->fault_recovery_targets_mode:modes:SAFE",
+      "relationship_type": "fault_recovery_targets_mode",
+      "to": {
+        "domain": "modes",
+        "id": "SAFE"
+      }
+    },
+    {
+      "derived_from": {
+        "model_field": "faults[].source"
+      },
+      "from": {
+        "domain": "faults",
+        "id": "eps.voltage_out_of_bounds_fault"
+      },
+      "relationship_id": "faults:eps.voltage_out_of_bounds_fault->fault_sourced_from_subsystem:subsystems:eps",
+      "relationship_type": "fault_sourced_from_subsystem",
+      "to": {
+        "domain": "subsystems",
+        "id": "eps"
+      }
+    },
+    {
+      "derived_from": {
+        "model_field": "packets[].telemetry"
+      },
+      "from": {
+        "domain": "packets",
+        "id": "obc_hk"
+      },
+      "relationship_id": "packets:obc_hk->packet_includes_telemetry:telemetry:eps.obc.bus_voltage_mv",
+      "relationship_type": "packet_includes_telemetry",
+      "to": {
+        "domain": "telemetry",
+        "id": "eps.obc.bus_voltage_mv"
+      }
+    },
+    {
+      "derived_from": {
+        "model_field": "telemetry[].source"
+      },
+      "from": {
+        "domain": "telemetry",
+        "id": "eps.obc.bus_voltage_mv"
+      },
+      "relationship_id": "telemetry:eps.obc.bus_voltage_mv->telemetry_sourced_from_subsystem:subsystems:eps",
+      "relationship_type": "telemetry_sourced_from_subsystem",
+      "to": {
+        "domain": "subsystems",
+        "id": "eps"
+      }
+    }
+  ],
+  "source": {
+    "entity_index_kind": "orbitfabric.entity_index",
+    "entity_index_version": "0.1",
+    "mission_dir": "tests/fixtures/lifecycle/mission"
+  },
+  "status": "candidate"
+}

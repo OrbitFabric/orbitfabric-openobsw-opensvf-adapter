@@ -10,7 +10,7 @@
     },
     "integration_result.json": {
       "kind": "file",
-      "sha256": "265759e65b30c61f497b46dce06a83351a9e189fb2f976cb5a788b33419c1b19",
+      "sha256": "1f3c2b1d0e3cbdc8fcb795850ea7c7e4bbe671a4ba5322bb47e02e0c104caf05",
       "size": 11988
     },
     "obsw_srdb_contribution": {
@@ -18,7 +18,7 @@
     },
     "obsw_srdb_contribution/contribution_manifest.json": {
       "kind": "file",
-      "sha256": "7206bcd6ecc2392e3248681c851e5007e173f72bae184a93cfc8d2ae66f4599b",
+      "sha256": "3da58b6885f0402b0046eeca66292d301863564c6e6e8d3031a5aa27fe3284a8",
       "size": 1907
     },
     "obsw_srdb_contribution/events.yaml": {
@@ -45,7 +45,7 @@
   "verification_projection": {
     "integration_result.json": {
       "kind": "file",
-      "sha256": "b84efe4ac5be87903c197a552f0d50fd45b07be8d89c361886e15cb2b5fb22e2",
+      "sha256": "0229aa936ebab6a3b95d53752544b9a418c4cdb95d377171215762db76861038",
       "size": 14765
     },
     "verification_projection": {
@@ -64,7 +64,7 @@
     },
     "verification_projection/opensvf/materialization_manifest.json": {
       "kind": "file",
-      "sha256": "575b5ae8434724847a34756b852f5fb629c3f2f8ca13a751b9a41e86433ecf1f",
+      "sha256": "bf37bec97a970299332b628ae8d8aa5b530082b344a5e897ebc7b6fc8aa926af",
       "size": 1932
     },
     "verification_projection/opensvf/opensvf": {
@@ -80,12 +80,12 @@
     },
     "verification_projection/opensvf/procedures/verification_projection_procedure.py": {
       "kind": "file",
-      "sha256": "24ca7d1b49ae1fd257b9bf7ebff24f89965459548393dc7992da434ff17b83a9",
+      "sha256": "b13ce97377a8b8c3c0b45d79423703da106f4bc0fa1c123b063382fd18e6a828",
       "size": 1017
     },
     "verification_projection/verification_projection_plan.json": {
       "kind": "file",
-      "sha256": "a5faaa3fcc177e622b2c2f416ad370a09d288bb11b382a2aff7655df6c123bfd",
+      "sha256": "9afaca926c36ab98b43d1ae01574941ec274ca5972f5a4af8b4eea5014eda631",
       "size": 5169
     }
   }

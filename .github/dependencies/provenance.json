@@ -3,6 +3,13 @@
   "core_source_sha256": "c4b83a8383fe295bf9b208879eb7ec81d1716be753a2b2dbc4152e25773db721",
   "core_source_url": "https://github.com/OrbitFabric/orbitfabric/archive/4377d6656c62aa1dc19a7ed81d2de872b6b22ccd.zip",
   "core_wheel_sha256": "89c64fd7e2b70be0bdeb5085170fc7447dd843d0bbeaece4972ba0ee24bdf658",
+  "historical_portable_fixture": {
+    "original_core_input_set_sha256": "8046b87d380f46de82330db99ee27af18f50c936ad920048ff97aa69d9267fb2",
+    "portable_core_input_set_sha256": "c43c34d1c0698b54ed58707f0565f7df79f4eb450c8367c607fff1ae2697449b",
+    "reference_archive_sha256": "a4a5cf843fe86b1c2dc7f28dab5201890f97551707dab5c8361395125ebc0fb8",
+    "reference_wheel_sha256": "e92768e9daff786b2f1c288a06c8340b7d67531f00fb4636e5ec79c49b85bf43",
+    "scope": "Original historical outputs reproduced; only source.mission_dir and dependent provenance hashes changed."
+  },
   "native_archive": "abf784a8b712f4c662fa44d45277a9b5df15c7f58d8ac83aa2761dd6b242dddd",
   "oracle_original_local_sha256": "2e19b5cdfe7162876fa5d9d02c308a14197f0e1a39d6d8bd66b88b837f0a49a3",
   "oracle_reference_seal_sha256": "88860a482c4b382f96505d753f92230644cf2c4fd99a56e1d7a27a63ae63b0fb",
