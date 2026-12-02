@@ -1,11 +1,12 @@
 # C4.5 proposed qualification workflow. Publication is not authorized by this workflow.
 name: Adapter qualification
-'on':
-  pull_request: null
+on:
+  pull_request:
   push:
     branches:
-    - main
-  workflow_dispatch: null
+      - main
+      - review/r108-adapter-qualification
+  workflow_dispatch:
 permissions:
   contents: read
 env:
@@ -145,7 +146,7 @@ jobs:
     - name: Verify exact canonical handoff
       run: |
         python .github/scripts/ci_support.py handoff
-      env: &id001
+      env:
         EXPECTED_ARTIFACT: ${{ needs.canonical-build.outputs.artifact }}
         EXPECTED_SHA256: ${{ needs.canonical-build.outputs.sha256 }}
         EXPECTED_SOURCE_COMMIT: ${{ needs.canonical-build.outputs.source_commit }}
@@ -182,7 +183,12 @@ jobs:
     - name: Verify exact canonical handoff
       run: |
         python .github/scripts/ci_support.py handoff
-      env: *id001
+      env:
+        EXPECTED_ARTIFACT: ${{ needs.canonical-build.outputs.artifact }}
+        EXPECTED_SHA256: ${{ needs.canonical-build.outputs.sha256 }}
+        EXPECTED_SOURCE_COMMIT: ${{ needs.canonical-build.outputs.source_commit }}
+        EXPECTED_SOURCE_TREE: ${{ needs.canonical-build.outputs.source_tree }}
+        EXPECTED_DESCRIPTOR_SHA256: ${{ needs.canonical-build.outputs.descriptor_sha256 }}
     - name: Real Manager installed identity and cleanup
       run: |
         source .github/scripts/managed_install.sh
@@ -228,7 +234,12 @@ jobs:
     - name: Verify exact canonical handoff
       run: |
         python .github/scripts/ci_support.py handoff
-      env: *id001
+      env:
+        EXPECTED_ARTIFACT: ${{ needs.canonical-build.outputs.artifact }}
+        EXPECTED_SHA256: ${{ needs.canonical-build.outputs.sha256 }}
+        EXPECTED_SOURCE_COMMIT: ${{ needs.canonical-build.outputs.source_commit }}
+        EXPECTED_SOURCE_TREE: ${{ needs.canonical-build.outputs.source_tree }}
+        EXPECTED_DESCRIPTOR_SHA256: ${{ needs.canonical-build.outputs.descriptor_sha256 }}
     - name: Native prerequisites and exact pinned checkouts
       run: |
         set -euo pipefail
@@ -286,7 +297,12 @@ jobs:
     - name: Verify exact canonical handoff
       run: |
         python .github/scripts/ci_support.py handoff
-      env: *id001
+      env:
+        EXPECTED_ARTIFACT: ${{ needs.canonical-build.outputs.artifact }}
+        EXPECTED_SHA256: ${{ needs.canonical-build.outputs.sha256 }}
+        EXPECTED_SOURCE_COMMIT: ${{ needs.canonical-build.outputs.source_commit }}
+        EXPECTED_SOURCE_TREE: ${{ needs.canonical-build.outputs.source_tree }}
+        EXPECTED_DESCRIPTOR_SHA256: ${{ needs.canonical-build.outputs.descriptor_sha256 }}
     - name: Run original source-removal lifecycle
       run: |
         set -euo pipefail
@@ -319,7 +335,12 @@ jobs:
     - name: Verify exact canonical handoff
       run: |
         python .github/scripts/ci_support.py handoff
-      env: *id001
+      env:
+        EXPECTED_ARTIFACT: ${{ needs.canonical-build.outputs.artifact }}
+        EXPECTED_SHA256: ${{ needs.canonical-build.outputs.sha256 }}
+        EXPECTED_SOURCE_COMMIT: ${{ needs.canonical-build.outputs.source_commit }}
+        EXPECTED_SOURCE_TREE: ${{ needs.canonical-build.outputs.source_tree }}
+        EXPECTED_DESCRIPTOR_SHA256: ${{ needs.canonical-build.outputs.descriptor_sha256 }}
     - name: Run original Project Lock and release proof
       run: |
         set -euo pipefail
@@ -367,7 +388,12 @@ jobs:
     - name: Verify exact canonical handoff
       run: |
         python .github/scripts/ci_support.py handoff
-      env: *id001
+      env:
+        EXPECTED_ARTIFACT: ${{ needs.canonical-build.outputs.artifact }}
+        EXPECTED_SHA256: ${{ needs.canonical-build.outputs.sha256 }}
+        EXPECTED_SOURCE_COMMIT: ${{ needs.canonical-build.outputs.source_commit }}
+        EXPECTED_SOURCE_TREE: ${{ needs.canonical-build.outputs.source_tree }}
+        EXPECTED_DESCRIPTOR_SHA256: ${{ needs.canonical-build.outputs.descriptor_sha256 }}
     - name: Reviewed guard and installed negative regression
       run: |
         bash .github/scripts/bindings_ci.sh
@@ -399,7 +425,12 @@ jobs:
     - name: Verify exact canonical handoff
       run: |
         python .github/scripts/ci_support.py handoff
-      env: *id001
+      env:
+        EXPECTED_ARTIFACT: ${{ needs.canonical-build.outputs.artifact }}
+        EXPECTED_SHA256: ${{ needs.canonical-build.outputs.sha256 }}
+        EXPECTED_SOURCE_COMMIT: ${{ needs.canonical-build.outputs.source_commit }}
+        EXPECTED_SOURCE_TREE: ${{ needs.canonical-build.outputs.source_tree }}
+        EXPECTED_DESCRIPTOR_SHA256: ${{ needs.canonical-build.outputs.descriptor_sha256 }}
     - name: Independent rebuild, comparison only
       run: |
         python .github/scripts/ci_support.py reproduce
