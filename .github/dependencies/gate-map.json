@@ -1,0 +1,222 @@
+{
+  "assertion_ids": {
+    "bindings-n1": [
+      "bindings-n1:executed-control",
+      "LIFE-PROC-05",
+      "R3-02-PROC-01"
+    ],
+    "bindings-n2": [
+      "bindings-n2:executed-control"
+    ],
+    "canonical-build": [
+      "canonical-build:executed-control"
+    ],
+    "examples-01": [
+      "examples-01:executed-control",
+      "EX01-PY-01",
+      "EX01-PY-02",
+      "EX01-PY-03",
+      "EX01-PY-04",
+      "EX01-PY-05",
+      "EX01-PY-06",
+      "EX01-PY-07",
+      "EX01-PY-08",
+      "EX01-PY-09",
+      "EX01-PROC-01"
+    ],
+    "examples-02": [
+      "examples-02:executed-control",
+      "EX02-PY-01",
+      "EX02-PY-02",
+      "EX02-PY-03",
+      "EX02-PY-04",
+      "EX02-PY-05",
+      "EX02-PY-06",
+      "EX02-PY-07",
+      "EX02-PY-08",
+      "EX02-PY-09",
+      "EX02-PY-10",
+      "EX02-PY-11",
+      "EX02-PY-12",
+      "EX02-PY-13",
+      "EX02-PY-14",
+      "EX02-PY-15",
+      "EX02-PY-16",
+      "EX02-PY-17",
+      "EX02-PY-18",
+      "EX02-PY-19",
+      "EX02-PROC-01"
+    ],
+    "examples-03": [
+      "examples-03:executed-control",
+      "EX03-PY-01",
+      "EX03-PY-02",
+      "EX03-PY-03",
+      "EX03-PY-04",
+      "EX03-PY-05",
+      "EX03-PY-06",
+      "EX03-PY-07",
+      "EX03-PY-08",
+      "EX03-PY-09",
+      "EX03-PY-10",
+      "EX03-PY-11",
+      "EX03-PY-12",
+      "EX03-PY-13",
+      "EX03-PY-14",
+      "EX03-PY-15",
+      "EX03-PY-16",
+      "EX03-PY-17",
+      "EX03-PY-18",
+      "EX03-PY-19",
+      "EX03-PY-20",
+      "EX03-PY-21",
+      "EX03-PY-22",
+      "EX03-PY-23",
+      "EX03-PY-24",
+      "EX03-PROC-01"
+    ],
+    "historical-obsw": [
+      "historical-obsw:executed-control",
+      "H1-PY-01",
+      "H1-PY-02",
+      "H1-PY-03",
+      "H1-PY-04",
+      "H1-PY-05",
+      "H1-PROC-01",
+      "H1-PROC-02"
+    ],
+    "historical-svf": [
+      "historical-svf:executed-control",
+      "H2-PY-01",
+      "H2-PY-02",
+      "H2-PY-03",
+      "H2-PY-04",
+      "H2-PY-05",
+      "H2-PY-06",
+      "H2-PROC-01"
+    ],
+    "installed-id-311": [
+      "installed-id-311:executed-control"
+    ],
+    "installed-id-312": [
+      "installed-id-312:executed-control"
+    ],
+    "installed-lifecycle": [
+      "installed-lifecycle:executed-control",
+      "LIFE-PY-01",
+      "LIFE-PY-02",
+      "LIFE-PY-03",
+      "LIFE-PY-04",
+      "LIFE-PY-05",
+      "LIFE-PY-06",
+      "LIFE-PY-07",
+      "LIFE-PY-08",
+      "LIFE-PY-09",
+      "LIFE-PY-10",
+      "LIFE-PY-11",
+      "LIFE-PY-12",
+      "LIFE-PY-13",
+      "LIFE-PY-14",
+      "LIFE-PY-15",
+      "LIFE-PY-16",
+      "LIFE-PY-17",
+      "LIFE-PY-18",
+      "LIFE-PY-19",
+      "LIFE-PY-20",
+      "LIFE-PY-21",
+      "LIFE-PY-22",
+      "LIFE-PY-23",
+      "LIFE-PY-24",
+      "LIFE-PY-25",
+      "LIFE-PY-26",
+      "LIFE-PY-27",
+      "LIFE-PY-28",
+      "LIFE-PY-29",
+      "LIFE-PROC-01",
+      "LIFE-PROC-02",
+      "LIFE-PROC-03",
+      "LIFE-PROC-04",
+      "LIFE-PROC-06",
+      "R3-01-PROC-01"
+    ],
+    "installed-negative": [
+      "installed-negative:executed-control",
+      "R3-03-PROC-01"
+    ],
+    "release-proof": [
+      "release-proof:executed-control",
+      "REL-PY-01",
+      "REL-PY-02",
+      "REL-PY-03",
+      "REL-PY-04",
+      "REL-PY-05",
+      "REL-PY-06",
+      "REL-PY-07",
+      "REL-PY-08",
+      "REL-PY-09",
+      "REL-PY-10",
+      "REL-PY-11",
+      "REL-PY-12",
+      "REL-PY-13",
+      "REL-PY-14",
+      "REL-PY-15",
+      "REL-PY-16",
+      "REL-PY-17",
+      "REL-PY-18",
+      "REL-PY-19",
+      "REL-PY-20",
+      "REL-PY-21",
+      "REL-PY-22",
+      "REL-PROC-01",
+      "REL-PROC-02"
+    ],
+    "reproducibility": [
+      "reproducibility:executed-control"
+    ],
+    "source-311": [
+      "source-311:executed-control"
+    ],
+    "source-312": [
+      "source-312:executed-control"
+    ]
+  },
+  "job_to_gate": {
+    "bindings-and-negatives": [
+      "bindings-n1",
+      "bindings-n2",
+      "installed-negative"
+    ],
+    "canonical-build": [
+      "canonical-build"
+    ],
+    "historical-native-and-examples": [
+      "historical-obsw",
+      "historical-svf",
+      "examples-01",
+      "examples-02",
+      "examples-03"
+    ],
+    "installed-id-311": [
+      "installed-id-311"
+    ],
+    "installed-id-312": [
+      "installed-id-312"
+    ],
+    "installed-lifecycle": [
+      "installed-lifecycle"
+    ],
+    "release-proof": [
+      "release-proof"
+    ],
+    "reproducibility": [
+      "reproducibility"
+    ],
+    "source-311": [
+      "source-311"
+    ],
+    "source-312": [
+      "source-312"
+    ]
+  },
+  "status": "C4.5 fixed acceptance graph; execution required"
+}

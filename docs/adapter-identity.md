@@ -62,7 +62,7 @@ The current published release version is:
 0.1.1
 ```
 
-The version is aligned between `pyproject.toml`, the Integration Package Manifest and the runtime adapter identity used in Integration Results.
+The current development tree uses `0.1.2.dev0`, preparing the planned 0.1.2 release. For each built version, `pyproject.toml`, the Integration Package Manifest and runtime adapter identity used in Integration Results must agree.
 
 The earlier PoC baseline and `0.1.0.dev0` productization baseline remain historical evidence. Their version labels do not redefine this stable release.
 

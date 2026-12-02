@@ -1,0 +1,1871 @@
+{
+  "status": "PROPOSED_C4_0_ASSERTION_INVENTORY_NOT_ACCEPTANCE_EVIDENCE",
+  "baseline": "R108C32BC-20261130-LOCAL-PY312-PASS.tar.gz",
+  "scope": "All Python assert statements in seven actual retained scripts plus supplemental procedural obligations. Not yet a complete CI gate-to-execution map; R1073 and remaining source/native/negative/reproducibility/aggregation assertions must be mapped before retiring gates. Loop assertions require evidence for every iteration. Python -O forbidden. No execution claimed.",
+  "sources": [
+    {
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "original_sha256": "d07c0e0ff3cb66e3af98d8307c640c9107c4a147b171154b20ef526f0c69f7ce",
+      "c32bc_sha256": "f69b7b6edfa977ded721fc9a21b7e766bfcf475373a60b6aa34c6302ed6a03e1",
+      "original_assert_count": 29,
+      "current_assert_count": 29,
+      "original_unmatched": []
+    },
+    {
+      "path": ".github/scripts/openobsw-target-compatibility.sh",
+      "original_sha256": "5388acc78a0bf7f48aa917dc9f20aad7e5b2cdd37d6d0cb26795ba7917cfd742",
+      "c32bc_sha256": "5388acc78a0bf7f48aa917dc9f20aad7e5b2cdd37d6d0cb26795ba7917cfd742",
+      "original_assert_count": 5,
+      "current_assert_count": 5,
+      "original_unmatched": []
+    },
+    {
+      "path": ".github/scripts/opensvf-target-compatibility.sh",
+      "original_sha256": "ec9c7cc8502bd4263ea5735c1e0fe0b7d2af51bb4f574692d06d260fba432906",
+      "c32bc_sha256": "ec9c7cc8502bd4263ea5735c1e0fe0b7d2af51bb4f574692d06d260fba432906",
+      "original_assert_count": 6,
+      "current_assert_count": 6,
+      "original_unmatched": []
+    },
+    {
+      "path": ".github/scripts/release-proof.sh",
+      "original_sha256": "4035d17b2838502fbcde22685be4dabbc786f3b80f17ac408db73da0c23a9d7d",
+      "c32bc_sha256": "5e33c2130587309cae51d49eff6560467814e2433b352e76893bee2e20887f31",
+      "original_assert_count": 20,
+      "current_assert_count": 22,
+      "original_unmatched": [
+        {
+          "lines": [
+            48,
+            48
+          ],
+          "assertion": "assert release[\"release_version\"] == \"0.1.1\"",
+          "disposition": "mapped to dynamic release_version assertion above; no retirement of version identity"
+        },
+        {
+          "lines": [
+            80,
+            80
+          ],
+          "assertion": "assert release[\"release_version\"] == \"0.1.1\"",
+          "disposition": "mapped to dynamic release_version assertion above; no retirement of version identity"
+        }
+      ]
+    },
+    {
+      "path": "examples/01-mission-contract-projection/run.sh",
+      "original_sha256": "4080de5b421bd29ac076bad90e80c936e3df94bc4e3c39684aeae59f388e9b77",
+      "c32bc_sha256": "4080de5b421bd29ac076bad90e80c936e3df94bc4e3c39684aeae59f388e9b77",
+      "original_assert_count": 9,
+      "current_assert_count": 9,
+      "original_unmatched": []
+    },
+    {
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "original_sha256": "2ff6fd79c073cfca7f1276bfd2944391674d8e3b7f5a8c201dc9496068b1f20c",
+      "c32bc_sha256": "2ff6fd79c073cfca7f1276bfd2944391674d8e3b7f5a8c201dc9496068b1f20c",
+      "original_assert_count": 19,
+      "current_assert_count": 19,
+      "original_unmatched": []
+    },
+    {
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "original_sha256": "63861184f893bd2630ecdb4dd099cc3baeff7670a13635aaada482537ee88e66",
+      "c32bc_sha256": "63861184f893bd2630ecdb4dd099cc3baeff7670a13635aaada482537ee88e66",
+      "original_assert_count": 24,
+      "current_assert_count": 24,
+      "original_unmatched": []
+    }
+  ],
+  "records": [
+    {
+      "assertion_id": "LIFE-PY-01",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        68,
+        68
+      ],
+      "original_lines": [
+        69,
+        69
+      ],
+      "assertion": "assert record[\"backend_id\"] == \"python-wheel-managed-env\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-02",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        69,
+        69
+      ],
+      "original_lines": [
+        70,
+        70
+      ],
+      "assertion": "assert Path(record[\"execution_argv_prefix\"][0]).is_absolute()",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-03",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        70,
+        70
+      ],
+      "original_lines": [
+        71,
+        71
+      ],
+      "assertion": "assert Path(record[\"manifest_path\"]).is_file()",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-04",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        98,
+        98
+      ],
+      "original_lines": [
+        99,
+        99
+      ],
+      "assertion": "assert report[name][\"status\"] == \"PASS\", (name, report[name])",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-05",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        125,
+        125
+      ],
+      "original_lines": [
+        126,
+        126
+      ],
+      "assertion": "assert result[\"result\"] == \"succeeded\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-06",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        126,
+        126
+      ],
+      "original_lines": [
+        127,
+        127
+      ],
+      "assertion": "assert result[\"operation\"][\"id\"] == \"project\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-07",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        127,
+        127
+      ],
+      "original_lines": [
+        128,
+        128
+      ],
+      "assertion": "assert result[\"mission\"][\"id\"] == \"openobsw-opensvf-lifecycle\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-08",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        128,
+        128
+      ],
+      "original_lines": [
+        129,
+        129
+      ],
+      "assertion": "assert result[\"inputs\"][\"operation_inputs\"] == []",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-09",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        129,
+        132
+      ],
+      "original_lines": [
+        130,
+        133
+      ],
+      "assertion": "assert [item[\"id\"] for item in result[\"artifacts\"]] == [\n    \"flight.mission_contract\",\n    \"ground.obsw_srdb_contribution\",\n]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-10",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        139,
+        139
+      ],
+      "original_lines": [
+        140,
+        140
+      ],
+      "assertion": "assert symbol in header",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-11",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        140,
+        140
+      ],
+      "original_lines": [
+        141,
+        141
+      ],
+      "assertion": "assert contribution[\"kind\"] == \"orbitfabric.openobsw_opensvf.obsw_srdb_contribution\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-12",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        141,
+        141
+      ],
+      "original_lines": [
+        142,
+        142
+      ],
+      "assertion": "assert contribution[\"mode\"] == \"additive\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-13",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        142,
+        142
+      ],
+      "original_lines": [
+        143,
+        143
+      ],
+      "assertion": "assert contribution[\"complete_srdb\"] is False",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-14",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        144,
+        144
+      ],
+      "original_lines": [
+        145,
+        145
+      ],
+      "assertion": "assert len(reused) == 1",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-15",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        145,
+        145
+      ],
+      "original_lines": [
+        146,
+        146
+      ],
+      "assertion": "assert reused[0][\"binding\"] == \"cmd.ping\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-16",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        146,
+        146
+      ],
+      "original_lines": [
+        147,
+        147
+      ],
+      "assertion": "assert reused[0][\"id\"] == \"are_you_alive\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-17",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        180,
+        180
+      ],
+      "original_lines": [
+        181,
+        181
+      ],
+      "assertion": "assert result[\"result\"] == \"succeeded\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-18",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        181,
+        181
+      ],
+      "original_lines": [
+        182,
+        182
+      ],
+      "assertion": "assert result[\"operation\"][\"id\"] == \"verification_projection\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-19",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        183,
+        183
+      ],
+      "original_lines": [
+        184,
+        184
+      ],
+      "assertion": "assert len(provenance) == 1",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-20",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        184,
+        184
+      ],
+      "original_lines": [
+        185,
+        185
+      ],
+      "assertion": "assert provenance[0][\"role\"] == \"scenario\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-21",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        185,
+        185
+      ],
+      "original_lines": [
+        186,
+        186
+      ],
+      "assertion": "assert provenance[0][\"id\"] == \"ping_verification\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-22",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        186,
+        186
+      ],
+      "original_lines": [
+        187,
+        187
+      ],
+      "assertion": "assert provenance[0][\"sha256\"] == hashlib.sha256(scenario.read_bytes()).hexdigest()",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-23",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        187,
+        193
+      ],
+      "original_lines": [
+        188,
+        194
+      ],
+      "assertion": "assert [item[\"id\"] for item in result[\"artifacts\"]] == [\n    \"verification.projection_plan\",\n    \"verification.opensvf_materialization\",\n    \"verification.opensvf_procedure\",\n    \"verification.opensvf_campaign\",\n    \"verification.opensvf_spacecraft\",\n]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-24",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        194,
+        194
+      ],
+      "original_lines": [
+        195,
+        195
+      ],
+      "assertion": "assert plan[\"status\"] == \"executable_subset\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-25",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        195,
+        195
+      ],
+      "original_lines": [
+        196,
+        196
+      ],
+      "assertion": "assert plan[\"source\"][\"scenario_id\"] == \"ping_verification\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-26",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        196,
+        196
+      ],
+      "original_lines": [
+        197,
+        197
+      ],
+      "assertion": "assert plan[\"accounting\"][\"projected_source_actions\"] == 1",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-27",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        197,
+        203
+      ],
+      "original_lines": [
+        198,
+        204
+      ],
+      "assertion": "assert any(\n    operation[\"operation\"] == \"pus_tc\"\n    and operation[\"resolved\"][\"apid\"] == 16\n    and operation[\"resolved\"][\"service\"] == 17\n    and operation[\"resolved\"][\"subtype\"] == 1\n    for operation in plan[\"operations\"]\n)",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-28",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        211,
+        211
+      ],
+      "original_lines": [
+        212,
+        212
+      ],
+      "assertion": "assert (materialization / relative).is_file(), relative",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PY-29",
+      "path": ".github/scripts/installed-lifecycle.sh",
+      "c32bc_lines": [
+        230,
+        230
+      ],
+      "original_lines": [
+        231,
+        231
+      ],
+      "assertion": "assert inventory == []",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "H1-PY-01",
+      "path": ".github/scripts/openobsw-target-compatibility.sh",
+      "c32bc_lines": [
+        48,
+        48
+      ],
+      "original_lines": [
+        48,
+        48
+      ],
+      "assertion": "assert any(item.id == 0x6001 and item.name == \"eps_obc_bus_voltage_mv\" for item in composed.parameters)",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "H1-PY-02",
+      "path": ".github/scripts/openobsw-target-compatibility.sh",
+      "c32bc_lines": [
+        49,
+        49
+      ],
+      "original_lines": [
+        49,
+        49
+      ],
+      "assertion": "assert any(item.id == 0x5001 and item.name == \"eps_voltage_out_of_bounds\" for item in composed.events)",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "H1-PY-03",
+      "path": ".github/scripts/openobsw-target-compatibility.sh",
+      "c32bc_lines": [
+        50,
+        50
+      ],
+      "original_lines": [
+        50,
+        50
+      ],
+      "assertion": "assert any(item.id == 5 and item.name == \"obc_hk\" for item in composed.hk_sets)",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "H1-PY-04",
+      "path": ".github/scripts/openobsw-target-compatibility.sh",
+      "c32bc_lines": [
+        51,
+        57
+      ],
+      "original_lines": [
+        51,
+        57
+      ],
+      "assertion": "assert any(\n    item.name == \"are_you_alive\"\n    and item.apid == 16\n    and item.service == 17\n    and item.subservice == 1\n    for item in composed.telecommands\n)",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "H1-PY-05",
+      "path": ".github/scripts/openobsw-target-compatibility.sh",
+      "c32bc_lines": [
+        58,
+        58
+      ],
+      "original_lines": [
+        58,
+        58
+      ],
+      "assertion": "assert len(composed.telecommands) == len(base.telecommands)",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "H2-PY-01",
+      "path": ".github/scripts/opensvf-target-compatibility.sh",
+      "c32bc_lines": [
+        58,
+        58
+      ],
+      "original_lines": [
+        58,
+        58
+      ],
+      "assertion": "assert len(procedures) == 1, procedures",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "H2-PY-02",
+      "path": ".github/scripts/opensvf-target-compatibility.sh",
+      "c32bc_lines": [
+        60,
+        60
+      ],
+      "original_lines": [
+        60,
+        60
+      ],
+      "assertion": "assert issubclass(procedure_type, Procedure)",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "H2-PY-03",
+      "path": ".github/scripts/opensvf-target-compatibility.sh",
+      "c32bc_lines": [
+        62,
+        62
+      ],
+      "original_lines": [
+        62,
+        62
+      ],
+      "assertion": "assert instance.id == \"OF-VPROJ-ping_verification\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "H2-PY-04",
+      "path": ".github/scripts/opensvf-target-compatibility.sh",
+      "c32bc_lines": [
+        63,
+        63
+      ],
+      "original_lines": [
+        63,
+        63
+      ],
+      "assertion": "assert instance.title == \"Verification projection: Ping verification\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "H2-PY-05",
+      "path": ".github/scripts/opensvf-target-compatibility.sh",
+      "c32bc_lines": [
+        64,
+        64
+      ],
+      "original_lines": [
+        64,
+        64
+      ],
+      "assertion": "assert procedure_type.__module__ == procedure.stem",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "H2-PY-06",
+      "path": ".github/scripts/opensvf-target-compatibility.sh",
+      "c32bc_lines": [
+        67,
+        67
+      ],
+      "original_lines": [
+        67,
+        67
+      ],
+      "assertion": "assert package_version == \"1.0.0\", package_version",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-01",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        46,
+        50
+      ],
+      "original_lines": [
+        43,
+        47
+      ],
+      "assertion": "assert release[\"source_coordinate\"] == {\n    \"authority\": \"github.com/OrbitFabric\",\n    \"publisher\": \"orbitfabric\",\n    \"name\": \"openobsw-opensvf\",\n}",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-02",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        53,
+        53
+      ],
+      "original_lines": [
+        48,
+        48
+      ],
+      "assertion": "assert release[\"release_version\"] == tomllib.loads(Path(\"pyproject.toml\").read_text())[\"project\"][\"version\"]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "C2 superseded hardcoded 0.1.1 by current source project metadata; preserves version identity"
+    },
+    {
+      "assertion_id": "REL-PY-03",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        54,
+        54
+      ],
+      "original_lines": null,
+      "assertion": "assert release[\"artifacts\"][0][\"sha256\"] == \"$CANDIDATE_SHA256\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "new C2 canonical digest assertion"
+    },
+    {
+      "assertion_id": "REL-PY-04",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        82,
+        86
+      ],
+      "original_lines": [
+        75,
+        79
+      ],
+      "assertion": "assert release[\"source_coordinate\"] == {\n    \"authority\": \"github.com/OrbitFabric\",\n    \"publisher\": \"orbitfabric\",\n    \"name\": \"openobsw-opensvf\",\n}",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-05",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        89,
+        89
+      ],
+      "original_lines": [
+        80,
+        80
+      ],
+      "assertion": "assert release[\"release_version\"] == tomllib.loads(Path(\"pyproject.toml\").read_text())[\"project\"][\"version\"]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "C2 superseded hardcoded 0.1.1 by current source project metadata; preserves version identity"
+    },
+    {
+      "assertion_id": "REL-PY-06",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        90,
+        90
+      ],
+      "original_lines": null,
+      "assertion": "assert release[\"artifacts\"][0][\"sha256\"] == \"$CANDIDATE_SHA256\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "new C2 canonical digest assertion"
+    },
+    {
+      "assertion_id": "REL-PY-07",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        93,
+        93
+      ],
+      "original_lines": [
+        83,
+        83
+      ],
+      "assertion": "assert len(lines) == 2",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-08",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        94,
+        94
+      ],
+      "original_lines": [
+        84,
+        84
+      ],
+      "assertion": "assert any(line.endswith(\"  \" + Path(\"$wheel\").name) for line in lines)",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-09",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        95,
+        95
+      ],
+      "original_lines": [
+        85,
+        85
+      ],
+      "assertion": "assert any(line.endswith(\"  adapter-release.json\") for line in lines)",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-10",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        127,
+        127
+      ],
+      "original_lines": [
+        111,
+        111
+      ],
+      "assertion": "assert report[\"status\"] == \"NOT_SATISFIED\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-11",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        128,
+        128
+      ],
+      "original_lines": [
+        112,
+        112
+      ],
+      "assertion": "assert report[\"adapters\"][0][\"status\"] == \"MISSING\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-12",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        145,
+        145
+      ],
+      "original_lines": [
+        130,
+        130
+      ],
+      "assertion": "assert report[\"before_status\"] == \"MISSING\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-13",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        146,
+        146
+      ],
+      "original_lines": [
+        131,
+        131
+      ],
+      "assertion": "assert report[\"action\"] == \"INSTALLED\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-14",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        147,
+        147
+      ],
+      "original_lines": [
+        132,
+        132
+      ],
+      "assertion": "assert report[\"after_status\"] == \"MATCH\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-15",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        148,
+        148
+      ],
+      "original_lines": [
+        133,
+        133
+      ],
+      "assertion": "assert report[\"installed_instance_id\"]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-16",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        162,
+        162
+      ],
+      "original_lines": [
+        146,
+        146
+      ],
+      "assertion": "assert report[\"status\"] == \"MATCH\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-17",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        163,
+        163
+      ],
+      "original_lines": [
+        147,
+        147
+      ],
+      "assertion": "assert report[\"adapters\"][0][\"status\"] == \"MATCH\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-18",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        179,
+        179
+      ],
+      "original_lines": [
+        164,
+        164
+      ],
+      "assertion": "assert report[\"before_status\"] == \"MATCH\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-19",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        180,
+        180
+      ],
+      "original_lines": [
+        165,
+        165
+      ],
+      "assertion": "assert report[\"action\"] == \"NOOP\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-20",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        181,
+        181
+      ],
+      "original_lines": [
+        166,
+        166
+      ],
+      "assertion": "assert report[\"after_status\"] == \"MATCH\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-21",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        182,
+        182
+      ],
+      "original_lines": [
+        167,
+        167
+      ],
+      "assertion": "assert report[\"installed_instance_id\"] is None",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "REL-PY-22",
+      "path": ".github/scripts/release-proof.sh",
+      "c32bc_lines": [
+        197,
+        197
+      ],
+      "original_lines": [
+        183,
+        183
+      ],
+      "assertion": "assert inventory == []",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX01-PY-01",
+      "path": "examples/01-mission-contract-projection/run.sh",
+      "c32bc_lines": [
+        73,
+        73
+      ],
+      "original_lines": [
+        73,
+        73
+      ],
+      "assertion": "assert result[\"result\"] == \"succeeded\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX01-PY-02",
+      "path": "examples/01-mission-contract-projection/run.sh",
+      "c32bc_lines": [
+        74,
+        74
+      ],
+      "original_lines": [
+        74,
+        74
+      ],
+      "assertion": "assert result[\"operation\"][\"id\"] == \"project\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX01-PY-03",
+      "path": "examples/01-mission-contract-projection/run.sh",
+      "c32bc_lines": [
+        75,
+        75
+      ],
+      "original_lines": [
+        75,
+        75
+      ],
+      "assertion": "assert result[\"mission\"][\"id\"] == \"openobsw-opensvf-reference\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX01-PY-04",
+      "path": "examples/01-mission-contract-projection/run.sh",
+      "c32bc_lines": [
+        76,
+        76
+      ],
+      "original_lines": [
+        76,
+        76
+      ],
+      "assertion": "assert result[\"inputs\"][\"operation_inputs\"] == []",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX01-PY-05",
+      "path": "examples/01-mission-contract-projection/run.sh",
+      "c32bc_lines": [
+        77,
+        80
+      ],
+      "original_lines": [
+        77,
+        80
+      ],
+      "assertion": "assert [item[\"id\"] for item in result[\"artifacts\"]] == [\n    \"flight.mission_contract\",\n    \"ground.obsw_srdb_contribution\",\n]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX01-PY-06",
+      "path": "examples/01-mission-contract-projection/run.sh",
+      "c32bc_lines": [
+        88,
+        88
+      ],
+      "original_lines": [
+        88,
+        88
+      ],
+      "assertion": "assert symbol in header, symbol",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX01-PY-07",
+      "path": "examples/01-mission-contract-projection/run.sh",
+      "c32bc_lines": [
+        90,
+        90
+      ],
+      "original_lines": [
+        90,
+        90
+      ],
+      "assertion": "assert contribution[\"mode\"] == \"additive\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX01-PY-08",
+      "path": "examples/01-mission-contract-projection/run.sh",
+      "c32bc_lines": [
+        91,
+        91
+      ],
+      "original_lines": [
+        91,
+        91
+      ],
+      "assertion": "assert contribution[\"complete_srdb\"] is False",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX01-PY-09",
+      "path": "examples/01-mission-contract-projection/run.sh",
+      "c32bc_lines": [
+        92,
+        95
+      ],
+      "original_lines": [
+        92,
+        95
+      ],
+      "assertion": "assert any(\n    item[\"binding\"] == \"cmd.ping\" and item[\"id\"] == \"are_you_alive\"\n    for item in contribution[\"reused_targets\"]\n)",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-01",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        77,
+        77
+      ],
+      "original_lines": [
+        77,
+        77
+      ],
+      "assertion": "assert result[\"result\"] == \"succeeded\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-02",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        78,
+        78
+      ],
+      "original_lines": [
+        78,
+        78
+      ],
+      "assertion": "assert result[\"operation\"][\"id\"] == \"verification_projection\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-03",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        79,
+        79
+      ],
+      "original_lines": [
+        79,
+        79
+      ],
+      "assertion": "assert result[\"mission\"][\"id\"] == \"openobsw-opensvf-reference\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-04",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        80,
+        80
+      ],
+      "original_lines": [
+        80,
+        80
+      ],
+      "assertion": "assert result[\"inputs\"][\"operation_inputs\"][0][\"id\"] == \"ping_verification\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-05",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        82,
+        82
+      ],
+      "original_lines": [
+        82,
+        82
+      ],
+      "assertion": "assert plan[\"status\"] == \"executable_subset\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-06",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        83,
+        83
+      ],
+      "original_lines": [
+        83,
+        83
+      ],
+      "assertion": "assert plan[\"source\"][\"scenario_id\"] == \"ping_verification\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-07",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        84,
+        94
+      ],
+      "original_lines": [
+        84,
+        94
+      ],
+      "assertion": "assert plan[\"accounting\"] == {\n    \"source_atoms\": 6,\n    \"projected_atoms\": 2,\n    \"not_projected_atoms\": 4,\n    \"blocked_atoms\": 0,\n    \"source_actions\": 1,\n    \"source_expectations\": 3,\n    \"projected_source_actions\": 1,\n    \"projected_source_expectations\": 0,\n    \"profile_verification_obligations\": 3,\n}",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-08",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        97,
+        97
+      ],
+      "original_lines": [
+        97,
+        97
+      ],
+      "assertion": "assert [item[\"id\"] for item in operations] == [\"op-0001\", \"op-0002\", \"op-0003\", \"op-0004\"]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-09",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        98,
+        98
+      ],
+      "original_lines": [
+        98,
+        98
+      ],
+      "assertion": "assert operations[0][\"operation\"] == \"pus_tc\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-10",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        99,
+        99
+      ],
+      "original_lines": [
+        99,
+        99
+      ],
+      "assertion": "assert operations[0][\"origin\"] == \"profile_mapping\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-11",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        100,
+        105
+      ],
+      "original_lines": [
+        100,
+        105
+      ],
+      "assertion": "assert operations[0][\"resolved\"] == {\n    \"apid\": 16,\n    \"service\": 17,\n    \"subtype\": 1,\n    \"data_hex\": \"\",\n}",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-12",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        106,
+        110
+      ],
+      "original_lines": [
+        106,
+        110
+      ],
+      "assertion": "assert [(item[\"resolved\"][\"service\"], item[\"resolved\"][\"subtype\"]) for item in operations[1:]] == [\n    (1, 1),\n    (17, 2),\n    (1, 7),\n]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-13",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        111,
+        111
+      ],
+      "original_lines": [
+        111,
+        111
+      ],
+      "assertion": "assert all(item[\"origin\"] == \"profile_expected_response\" for item in operations[1:])",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-14",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        114,
+        119
+      ],
+      "original_lines": [
+        114,
+        119
+      ],
+      "assertion": "assert not_projected == {\n    \"initial_mode\",\n    \"expect_command_status\",\n    \"expect_event\",\n    \"expect_scenario_status\",\n}",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-15",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        120,
+        120
+      ],
+      "original_lines": [
+        120,
+        120
+      ],
+      "assertion": "assert manifest[\"execution_policy\"][\"scenario_time_interpretation\"] == \"provenance_only\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-16",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        121,
+        126
+      ],
+      "original_lines": [
+        121,
+        126
+      ],
+      "assertion": "assert [item[\"plan_operation_id\"] for item in manifest[\"operation_trace\"]] == [\n    \"op-0001\",\n    \"op-0002\",\n    \"op-0003\",\n    \"op-0004\",\n]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-17",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        127,
+        127
+      ],
+      "original_lines": [
+        127,
+        127
+      ],
+      "assertion": "assert \"ctx.tc(\" in procedure",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-18",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        128,
+        128
+      ],
+      "original_lines": [
+        128,
+        128
+      ],
+      "assertion": "assert procedure.count(\"ctx.expect_tm(\") == 3",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX02-PY-19",
+      "path": "examples/02-scenario-verification-projection/run.sh",
+      "c32bc_lines": [
+        129,
+        129
+      ],
+      "original_lines": [
+        129,
+        129
+      ],
+      "assertion": "assert \"ctx.wait(\" not in procedure",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-01",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        143,
+        143
+      ],
+      "original_lines": [
+        143,
+        143
+      ],
+      "assertion": "assert project[\"result\"] == \"succeeded\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-02",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        144,
+        144
+      ],
+      "original_lines": [
+        144,
+        144
+      ],
+      "assertion": "assert verification[\"result\"] == \"succeeded\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-03",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        145,
+        145
+      ],
+      "original_lines": [
+        145,
+        145
+      ],
+      "assertion": "assert project[\"inputs\"][\"core_input_set\"][\"sha256\"] == verification[\"inputs\"][\"core_input_set\"][\"sha256\"]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-04",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        146,
+        146
+      ],
+      "original_lines": [
+        146,
+        146
+      ],
+      "assertion": "assert project[\"inputs\"][\"profile\"][\"sha256\"] == verification[\"inputs\"][\"profile\"][\"sha256\"]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-05",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        147,
+        147
+      ],
+      "original_lines": [
+        147,
+        147
+      ],
+      "assertion": "assert plan[\"core_input\"][\"input_set_sha256\"] == project[\"inputs\"][\"core_input_set\"][\"sha256\"]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-06",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        148,
+        148
+      ],
+      "original_lines": [
+        148,
+        148
+      ],
+      "assertion": "assert plan[\"profile\"][\"sha256\"] == project[\"inputs\"][\"profile\"][\"sha256\"]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-07",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        149,
+        149
+      ],
+      "original_lines": [
+        149,
+        149
+      ],
+      "assertion": "assert [item[\"id\"] for item in plan[\"operations\"]] == [\"op-0001\", \"op-0002\", \"op-0003\", \"op-0004\"]",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-08",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        150,
+        155
+      ],
+      "original_lines": [
+        150,
+        155
+      ],
+      "assertion": "assert plan[\"operations\"][0][\"resolved\"] == {\n    \"apid\": 16,\n    \"service\": 17,\n    \"subtype\": 1,\n    \"data_hex\": \"\",\n}",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-09",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        175,
+        175
+      ],
+      "original_lines": [
+        175,
+        175
+      ],
+      "assertion": "assert SRDBLoader.load(assembled) == composed",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-10",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        228,
+        228
+      ],
+      "original_lines": [
+        228,
+        228
+      ],
+      "assertion": "assert [item[\"id\"] for item in plan[\"operations\"]] == expected_ids",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-11",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        229,
+        229
+      ],
+      "original_lines": [
+        229,
+        229
+      ],
+      "assertion": "assert [item[\"plan_operation_id\"] for item in manifest[\"operation_trace\"]] == expected_ids",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-12",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        230,
+        230
+      ],
+      "original_lines": [
+        230,
+        230
+      ],
+      "assertion": "assert manifest[\"execution_policy\"][\"scenario_time_interpretation\"] == \"provenance_only\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-13",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        232,
+        232
+      ],
+      "original_lines": [
+        232,
+        232
+      ],
+      "assertion": "assert report[\"n_procedures\"] == 1",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-14",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        233,
+        233
+      ],
+      "original_lines": [
+        233,
+        233
+      ],
+      "assertion": "assert report[\"n_inconclusive\"] == 0",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-15",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        234,
+        234
+      ],
+      "original_lines": [
+        234,
+        234
+      ],
+      "assertion": "assert report[\"pass_rate\"] == 1.0",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-16",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        235,
+        235
+      ],
+      "original_lines": [
+        235,
+        235
+      ],
+      "assertion": "assert report[\"declared_requirements\"] == []",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-17",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        236,
+        236
+      ],
+      "original_lines": [
+        236,
+        236
+      ],
+      "assertion": "assert report[\"uncovered_requirements\"] == []",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-18",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        237,
+        237
+      ],
+      "original_lines": [
+        237,
+        237
+      ],
+      "assertion": "assert len(report[\"results\"]) == 1",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-19",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        239,
+        239
+      ],
+      "original_lines": [
+        239,
+        239
+      ],
+      "assertion": "assert result[\"verdict\"] == \"PASS\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-20",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        240,
+        240
+      ],
+      "original_lines": [
+        240,
+        240
+      ],
+      "assertion": "assert result[\"error\"] is None",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-21",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        241,
+        241
+      ],
+      "original_lines": [
+        241,
+        241
+      ],
+      "assertion": "assert result[\"requirement\"] == \"\"",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-22",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        242,
+        242
+      ],
+      "original_lines": [
+        242,
+        242
+      ],
+      "assertion": "assert len(result[\"steps\"]) == 4",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-23",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        243,
+        243
+      ],
+      "original_lines": [
+        243,
+        243
+      ],
+      "assertion": "assert all(step[\"verdict\"] == \"PASS\" for step in result[\"steps\"])",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "EX03-PY-24",
+      "path": "examples/03-closed-loop-ping/run.sh",
+      "c32bc_lines": [
+        245,
+        245
+      ],
+      "original_lines": [
+        245,
+        245
+      ],
+      "assertion": "assert report_ids == expected_ids",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4",
+      "mapping": "unchanged AST"
+    },
+    {
+      "assertion_id": "LIFE-PROC-01",
+      "requirement": "Fresh disposable consumer and Manager state; validate canonical producer wheel and digest; export lifecycle Core inputs; build and validate descriptor; acquire approved dependency material; install actual managed instance.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "LIFE-PROC-02",
+      "requirement": "Record all consumer acquisition paths and prove source, wheel, descriptor and wheelhouse absent before installed dispatch; clear source import influence; no reinstall/reacquisition; separate trusted guard reference wheel outside consumer root.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "LIFE-PROC-03",
+      "requirement": "Verify exact instance, wheel-owned executable/module/resource origins and all five Manager dimensions after removal of acquisition material.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "LIFE-PROC-04",
+      "requirement": "Dispatch project and verification_projection from the same retained installed identity; actual exit, operation, fresh result association and Core conformance; retain exact artifacts and hashes.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "LIFE-PROC-05",
+      "requirement": "Exercise protected existing_target_bindings on same canonical wheel in a separate supported guard lane, using a distinct trusted reference artifact; do not claim this is the historical deletion proof.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "LIFE-PROC-06",
+      "requirement": "Remove exact instance; verify install root absent and final inventory empty.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "H1-PROC-01",
+      "requirement": "Historical pinned openOBSW root and actual package/tool origin; load contribution and base; compose and materialize; reload and compare materialized SRDB.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "H1-PROC-02",
+      "requirement": "Generate nonempty native header and XTCE; compile C11 with -Wall -Wextra -Werror and execute smoke binary with exit 0.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "H2-PROC-01",
+      "requirement": "Historical pinned openSVF root and actual package/tool origin; nonempty materialization files; native spacecraft validate; campaign load and generated procedure import.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "EX01-PROC-01",
+      "requirement": "Run unchanged example 01 with canonical installed candidate, preserve Core export, exact output and executable checks; no rebuild or editable substitute.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "EX02-PROC-01",
+      "requirement": "Run unchanged example 02 with canonical installed candidate, preserve plan/materialization and source scenario evidence.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "EX03-PROC-01",
+      "requirement": "Run unchanged example 03 with historical pinned native pair; actual compilation and closed-loop execution; exact TC(17,1), TM(1,1), TM(17,2), TM(1,7) sequence and step verdicts; preserve native report. No requirements coverage inferred.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "REL-PROC-01",
+      "requirement": "Validate normal descriptor/lock and exact publisher-only set; verify SHA256SUMS; preserve descriptor and canonical wheel associations.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "REL-PROC-02",
+      "requirement": "Verify lock missing before installation, actual install MATCH, second install NOOP, five Manager dimensions, remove exact instance and empty inventory.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "R3-01-PROC-01",
+      "requirement": "Reject self-consistently rehashed contribution replacement/complete SRDB/missing reuse and invalid_subset/zero projected actions; preserve originals.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "R3-02-PROC-01",
+      "requirement": "Admit exact host guard and mandatory reviewed oracle independently of result; positive G1/Power, fresh identical repeat, seven preflight refusals, current failure and negative association/mutation tests; no raw fallback.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    },
+    {
+      "assertion_id": "R3-03-PROC-01",
+      "requirement": "Actual baseline reproducer with valid Core inputs; then changed candidate project and verification_projection fresh and same-operation rerun for complex/nested/duplicate/nonmapping YAML; rc nonzero, conformant failed result, correct diagnostic, no success or partial artifacts, unrelated sentinel unchanged.",
+      "status": "REQUIRED_NOT_YET_EXECUTED_IN_C4"
+    }
+  ]
+}

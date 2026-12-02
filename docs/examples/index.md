@@ -1,6 +1,6 @@
 # Examples
 
-The repository includes three runnable product examples built on OrbitFabric Core, the installed Adapter Manager lifecycle and the same authored reference inputs.
+The repository includes four product examples. The first three are runnable with the historical projection baseline; the fourth requires the new adapter version. The first three are built on OrbitFabric Core, the installed Adapter Manager lifecycle and the same authored reference inputs.
 
 ```text
 OrbitFabric owns intent and contract.
@@ -19,11 +19,11 @@ For consumer use, install the adapter through OrbitFabric Adapter Manager and ex
 export ORBITFABRIC_ADAPTER_INSTANCE_ID=<instance-id>
 ```
 
-The runners verify that instance and execute projection with `orbitfabric adapter execute`. A direct `orbitfabric-openobsw-opensvf` console-command path remains only as a contributor fallback when no Adapter Manager instance is selected.
+The first three runners verify that instance and execute projection with `orbitfabric adapter execute`. A direct `orbitfabric-openobsw-opensvf` console-command path remains only as a contributor fallback when no Adapter Manager instance is selected.
 
 ## Shared inputs
 
-All three examples use:
+Examples 01 to 03 use:
 
 ```text
 examples/reference/mission/
@@ -45,8 +45,9 @@ Core Integration Input Sets and all downstream artifacts are regenerated when th
 | [Mission Contract Projection](mission-contract-projection.md) | OrbitFabric Core -> installed adapter | Integration Result, `mission_contract.h`, additive SRDB contribution |
 | [Scenario Verification Projection](scenario-verification-projection.md) | Scenario intent -> installed adapter -> explicit target verification projection | Verification Projection Plan and OpenSVF materialization manifest |
 | [Closed-Loop Ping](closed-loop-ping.md) | Adapter outputs -> native OpenOBSW/OpenSVF runtime | Native OpenSVF CampaignReport JSON |
+| [Existing Native Target Bindings](../existing-target-bindings.md) | Core entities -> existing native SRDB definitions | Read-only Binding Artifact and Integration Result |
 
-Start with Example 01. Example 02 explains the verification semantic boundary. Example 03 adds Linux/WSL2 downstream prerequisites and proves the complete ping runtime slice.
+Start with Example 01. Example 02 explains the verification semantic boundary. Example 03 adds Linux/WSL2 downstream prerequisites and proves the complete ping runtime slice. Example 04 uses independent models and the supported guard, not the shared ping inputs or a new SIL run.
 
 ## Scope
 

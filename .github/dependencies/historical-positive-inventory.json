@@ -1,0 +1,92 @@
+{
+  "project": {
+    "flight_software": {
+      "kind": "directory"
+    },
+    "flight_software/mission_contract.h": {
+      "kind": "file",
+      "sha256": "4321822f261f8b80a9ab8ef42061563c386a9fb3ee5e42d1bdf3fd90a7aeae1a",
+      "size": 1150
+    },
+    "integration_result.json": {
+      "kind": "file",
+      "sha256": "265759e65b30c61f497b46dce06a83351a9e189fb2f976cb5a788b33419c1b19",
+      "size": 11988
+    },
+    "obsw_srdb_contribution": {
+      "kind": "directory"
+    },
+    "obsw_srdb_contribution/contribution_manifest.json": {
+      "kind": "file",
+      "sha256": "7206bcd6ecc2392e3248681c851e5007e173f72bae184a93cfc8d2ae66f4599b",
+      "size": 1907
+    },
+    "obsw_srdb_contribution/events.yaml": {
+      "kind": "file",
+      "sha256": "f48ba927f09a890724c2801065f93b5fba8bbfbd5f7199a039407460ef42c1c6",
+      "size": 189
+    },
+    "obsw_srdb_contribution/hk_sets.yaml": {
+      "kind": "file",
+      "sha256": "0751dea43fa2c378f74770744af8394eabcfebc8779b564befbc0a413b3c7ebd",
+      "size": 198
+    },
+    "obsw_srdb_contribution/parameters.yaml": {
+      "kind": "file",
+      "sha256": "205b79eecf39c92882eda91697a24819ee127d4e69b06ee73e24ed20f1a7b634",
+      "size": 258
+    },
+    "obsw_srdb_contribution/telecommands.yaml": {
+      "kind": "file",
+      "sha256": "0ee18f36c3041076ba733547754664f98f9ede3534b5f6ccfabb8c1235fc9be0",
+      "size": 17
+    }
+  },
+  "verification_projection": {
+    "integration_result.json": {
+      "kind": "file",
+      "sha256": "b84efe4ac5be87903c197a552f0d50fd45b07be8d89c361886e15cb2b5fb22e2",
+      "size": 14765
+    },
+    "verification_projection": {
+      "kind": "directory"
+    },
+    "verification_projection/opensvf": {
+      "kind": "directory"
+    },
+    "verification_projection/opensvf/campaigns": {
+      "kind": "directory"
+    },
+    "verification_projection/opensvf/campaigns/verification_projection_campaign.yaml": {
+      "kind": "file",
+      "sha256": "4c7a154f9f7bcb509d4e488b4a9b6fe68c500239b29140bddc90545786768d20",
+      "size": 170
+    },
+    "verification_projection/opensvf/materialization_manifest.json": {
+      "kind": "file",
+      "sha256": "575b5ae8434724847a34756b852f5fb629c3f2f8ca13a751b9a41e86433ecf1f",
+      "size": 1932
+    },
+    "verification_projection/opensvf/opensvf": {
+      "kind": "directory"
+    },
+    "verification_projection/opensvf/opensvf/spacecraft.yaml": {
+      "kind": "file",
+      "sha256": "60bd5f3de07b3b40ac61e7e8d49914792a3bd41c2a8a5e4569bb9d5737471a87",
+      "size": 169
+    },
+    "verification_projection/opensvf/procedures": {
+      "kind": "directory"
+    },
+    "verification_projection/opensvf/procedures/verification_projection_procedure.py": {
+      "kind": "file",
+      "sha256": "24ca7d1b49ae1fd257b9bf7ebff24f89965459548393dc7992da434ff17b83a9",
+      "size": 1017
+    },
+    "verification_projection/verification_projection_plan.json": {
+      "kind": "file",
+      "sha256": "a5faaa3fcc177e622b2c2f416ad370a09d288bb11b382a2aff7655df6c123bfd",
+      "size": 5169
+    }
+  }
+}

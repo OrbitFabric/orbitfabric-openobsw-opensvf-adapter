@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased (0.1.2)
+
+- Add `existing_target_bindings`, a separate read-only operation and profile for existing native parameter/event mappings.
+- Preserve the historical projection operations and their target compatibility claims.
+- Add structured YAML failure handling, native source integrity and output custody checks, and the supported guarded reference execution path.
+- Pin the historical Core source archive by SHA-256 and consolidate adapter qualification around one canonical wheel and role-specific dependency locks.
+- Add Example 04 for two independent binding models.
+
 ## 0.1.1 - 2026-09-25
 
 ### Changed

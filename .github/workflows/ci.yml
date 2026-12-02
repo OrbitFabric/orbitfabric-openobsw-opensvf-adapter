@@ -1,229 +1,466 @@
-name: CI
-
-on:
-  pull_request:
+# C4.5 proposed qualification workflow. Publication is not authorized by this workflow.
+name: Adapter qualification
+'on':
+  pull_request: null
   push:
     branches:
-      - main
-
+    - main
+  workflow_dispatch: null
+permissions:
+  contents: read
 env:
-  ORBITFABRIC_CORE_REPOSITORY: OrbitFabric/orbitfabric
-  ORBITFABRIC_CORE_REF: 4377d6656c62aa1dc19a7ed81d2de872b6b22ccd
-
+  PYTHONOPTIMIZE: "0"
+defaults:
+  run:
+    shell: bash
 jobs:
-  checks:
-    strategy:
-      matrix:
-        python-version:
-          - "3.11"
-          - "3.12"
-
-    runs-on: ubuntu-latest
-
+  source-311:
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-
-      - name: Install adapter and tools
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
-
-      - name: Install exact OrbitFabric Core conformance baseline
-        run: |
-          python -m pip install "orbitfabric @ git+https://github.com/${ORBITFABRIC_CORE_REPOSITORY}.git@${ORBITFABRIC_CORE_REF}"
-
-      - name: Ruff
-        run: ruff check .
-
-      - name: Adapter consistency
-        run: python tools/check_adapter_consistency.py
-
-      - name: Tests
-        run: pytest -q
-
-      - name: Build wheel
-        run: python -m build --wheel
-
-      - name: Verify wheel owns required packaged assets
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import zipfile
-
-          wheel = next(Path("dist").glob("*.whl"))
-          with zipfile.ZipFile(wheel) as archive:
-              names = set(archive.namelist())
-          required = {
-              "orbitfabric_openobsw_opensvf_adapter/integration_package.json",
-              "orbitfabric_openobsw_opensvf_adapter/schemas/profile-0.1.schema.json",
-          }
-          missing = sorted(required - names)
-          if missing:
-              raise SystemExit("Missing wheel assets: " + ", ".join(missing))
-          PY
-
-      - name: Set repository-aware documentation coordinates
-        shell: bash
-        run: |
-          owner="$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')"
-          repo="${GITHUB_REPOSITORY#*/}"
-          {
-            echo "ORBITFABRIC_SITE_URL=https://${owner}.github.io/${repo}/"
-            echo "ORBITFABRIC_REPO_URL=https://github.com/${GITHUB_REPOSITORY}"
-            echo "ORBITFABRIC_REPO_NAME=${GITHUB_REPOSITORY}"
-          } >> "$GITHUB_ENV"
-
-      - name: Build documentation
-        run: mkdocs build --strict
-
-  target-compatibility-openobsw:
-    needs: checks
-    runs-on: ubuntu-latest
-
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Acquire exact role dependencies
+      run: |
+        python .github/scripts/ci_support.py setup source
+    - name: Source checks and documentation
+      run: |
+        set -euo pipefail
+        unset PIP_REPORT
+        E="$OF_CI_ROOT/evidence"
+        python -m pip install --no-deps --no-build-isolation -e .
+        python -m pip check | tee "$E/source-pip-check.log"
+        # Reviewed byte-pinned guard code/fixtures have their own regression job; do not rewrite them to satisfy style.
+        ruff check src tests tools --exclude tools/guarded_execution | tee "$E/ruff.log"
+        python tools/check_adapter_consistency.py | tee "$E/consistency.log"
+        python tools/check_product_identity.py --editable | tee "$E/editable.log"
+        pytest -q --junitxml="$E/pytest.xml" | tee "$E/pytest.log"
+        python -m compileall -q .github/scripts tools/guarded_execution
+        export ORBITFABRIC_SITE_URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
+        export ORBITFABRIC_REPO_URL="https://github.com/$GITHUB_REPOSITORY"
+        export ORBITFABRIC_REPO_NAME="$GITHUB_REPOSITORY"
+        mkdocs build --strict 2>&1 | tee "$E/mkdocs.log"
+        python .github/scripts/ci_support.py gate source-311 "$E/ruff.log" "$E/consistency.log" "$E/editable.log" "$E/pytest.xml" "$E/pytest.log" "$E/mkdocs.log" "$E/source-pip-check.log" "$E/environment.json"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: of-evidence-${{ github.run_id }}-${{ github.run_attempt }}-source-311
+        path: ${{ runner.temp }}/of-ci/evidence
+        if-no-files-found: error
+  source-312:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Checkout adapter
-        uses: actions/checkout@v4
-
-      - name: Checkout validated OpenOBSW target baseline
-        uses: actions/checkout@v4
-        with:
-          repository: lipofefeyt/openobsw
-          ref: 44ceb71a016f0541ff7a0aa74191e13bafdb59c1
-          path: _openobsw
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install adapter and target SRDB tooling
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
-          python -m pip install -e ./_openobsw/srdb
-
-      - name: Run OpenOBSW target-native compatibility control
-        run: bash .github/scripts/openobsw-target-compatibility.sh
-
-      - name: Upload OpenOBSW compatibility evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: openobsw-target-compatibility
-          path: /tmp/orbitfabric-openobsw-target-compatibility/evidence
-          if-no-files-found: warn
-
-  target-compatibility-opensvf:
-    needs: checks
-    runs-on: ubuntu-latest
-
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Acquire exact role dependencies
+      run: |
+        python .github/scripts/ci_support.py setup source
+    - name: Source checks and documentation
+      run: |
+        set -euo pipefail
+        unset PIP_REPORT
+        E="$OF_CI_ROOT/evidence"
+        python -m pip install --no-deps --no-build-isolation -e .
+        python -m pip check | tee "$E/source-pip-check.log"
+        # Reviewed byte-pinned guard code/fixtures have their own regression job; do not rewrite them to satisfy style.
+        ruff check src tests tools --exclude tools/guarded_execution | tee "$E/ruff.log"
+        python tools/check_adapter_consistency.py | tee "$E/consistency.log"
+        python tools/check_product_identity.py --editable | tee "$E/editable.log"
+        pytest -q --junitxml="$E/pytest.xml" | tee "$E/pytest.log"
+        python -m compileall -q .github/scripts tools/guarded_execution
+        export ORBITFABRIC_SITE_URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
+        export ORBITFABRIC_REPO_URL="https://github.com/$GITHUB_REPOSITORY"
+        export ORBITFABRIC_REPO_NAME="$GITHUB_REPOSITORY"
+        mkdocs build --strict 2>&1 | tee "$E/mkdocs.log"
+        python .github/scripts/ci_support.py gate source-312 "$E/ruff.log" "$E/consistency.log" "$E/editable.log" "$E/pytest.xml" "$E/pytest.log" "$E/mkdocs.log" "$E/source-pip-check.log" "$E/environment.json"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: of-evidence-${{ github.run_id }}-${{ github.run_attempt }}-source-312
+        path: ${{ runner.temp }}/of-ci/evidence
+        if-no-files-found: error
+  canonical-build:
+    runs-on: ubuntu-24.04
+    needs:
+    - source-311
+    - source-312
+    outputs:
+      artifact: ${{ steps.candidate.outputs.artifact }}
+      sha256: ${{ steps.candidate.outputs.sha256 }}
+      source_commit: ${{ steps.candidate.outputs.source_commit }}
+      source_tree: ${{ steps.candidate.outputs.source_tree }}
+      descriptor_sha256: ${{ steps.candidate.outputs.descriptor_sha256 }}
     steps:
-      - name: Checkout adapter
-        uses: actions/checkout@v4
-
-      - name: Checkout validated OpenSVF target baseline
-        uses: actions/checkout@v4
-        with:
-          repository: lipofefeyt/opensvf
-          ref: 667d3eadcb0bbd7814ac324b99946c4ed2f11f23
-          path: _opensvf
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install adapter and OpenSVF
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
-          python -m pip install -e ./_opensvf
-
-      - name: Run OpenSVF target-native compatibility control
-        run: bash .github/scripts/opensvf-target-compatibility.sh
-
-      - name: Upload OpenSVF compatibility evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: opensvf-target-compatibility
-          path: /tmp/orbitfabric-opensvf-target-compatibility/evidence
-          if-no-files-found: warn
-
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Acquire exact role dependencies
+      run: |
+        python .github/scripts/ci_support.py setup host
+    - name: Build canonical wheel and descriptor
+      run: |
+        python .github/scripts/ci_support.py producer
+      id: candidate
+    - name: Retain producer evidence
+      run: |
+        python .github/scripts/ci_support.py gate canonical-build "$OF_CI_ROOT/candidate/producer.json" "$OF_CI_ROOT/evidence/environment.json"
+    - uses: actions/upload-artifact@v4
+      with:
+        name: ${{ steps.candidate.outputs.artifact }}
+        path: ${{ runner.temp }}/of-ci/candidate
+        if-no-files-found: error
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: of-evidence-${{ github.run_id }}-${{ github.run_attempt }}-canonical-build
+        path: ${{ runner.temp }}/of-ci/evidence
+        if-no-files-found: error
+  installed-id-311:
+    runs-on: ubuntu-24.04
+    needs: canonical-build
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Acquire exact role dependencies
+      run: |
+        python .github/scripts/ci_support.py setup host
+    - uses: actions/download-artifact@v4
+      with:
+        name: ${{ needs.canonical-build.outputs.artifact }}
+        path: ${{ runner.temp }}/of-ci/candidate
+    - name: Verify exact canonical handoff
+      run: |
+        python .github/scripts/ci_support.py handoff
+      env: &id001
+        EXPECTED_ARTIFACT: ${{ needs.canonical-build.outputs.artifact }}
+        EXPECTED_SHA256: ${{ needs.canonical-build.outputs.sha256 }}
+        EXPECTED_SOURCE_COMMIT: ${{ needs.canonical-build.outputs.source_commit }}
+        EXPECTED_SOURCE_TREE: ${{ needs.canonical-build.outputs.source_tree }}
+        EXPECTED_DESCRIPTOR_SHA256: ${{ needs.canonical-build.outputs.descriptor_sha256 }}
+    - name: Real Manager installed identity and cleanup
+      run: |
+        source .github/scripts/managed_install.sh
+        source .github/scripts/managed_remove.sh
+        python .github/scripts/ci_support.py gate installed-id-311 "$OF_CI_ROOT/evidence/managed"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: of-evidence-${{ github.run_id }}-${{ github.run_attempt }}-installed-id-311
+        path: ${{ runner.temp }}/of-ci/evidence
+        if-no-files-found: error
+  installed-id-312:
+    runs-on: ubuntu-24.04
+    needs: canonical-build
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Acquire exact role dependencies
+      run: |
+        python .github/scripts/ci_support.py setup host
+    - uses: actions/download-artifact@v4
+      with:
+        name: ${{ needs.canonical-build.outputs.artifact }}
+        path: ${{ runner.temp }}/of-ci/candidate
+    - name: Verify exact canonical handoff
+      run: |
+        python .github/scripts/ci_support.py handoff
+      env: *id001
+    - name: Real Manager installed identity and cleanup
+      run: |
+        source .github/scripts/managed_install.sh
+        source .github/scripts/managed_remove.sh
+        python .github/scripts/ci_support.py gate installed-id-312 "$OF_CI_ROOT/evidence/managed"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: of-evidence-${{ github.run_id }}-${{ github.run_attempt }}-installed-id-312
+        path: ${{ runner.temp }}/of-ci/evidence
+        if-no-files-found: error
+  historical-native-and-examples:
+    runs-on: ubuntu-24.04
+    needs: canonical-build
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: lipofefeyt/openobsw
+        ref: 44ceb71a016f0541ff7a0aa74191e13bafdb59c1
+        path: _openobsw
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/checkout@v4
+      with:
+        repository: lipofefeyt/opensvf
+        ref: 667d3eadcb0bbd7814ac324b99946c4ed2f11f23
+        path: _opensvf
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Acquire exact role dependencies
+      run: |
+        python .github/scripts/ci_support.py setup native
+    - uses: actions/download-artifact@v4
+      with:
+        name: ${{ needs.canonical-build.outputs.artifact }}
+        path: ${{ runner.temp }}/of-ci/candidate
+    - name: Verify exact canonical handoff
+      run: |
+        python .github/scripts/ci_support.py handoff
+      env: *id001
+    - name: Native prerequisites and exact pinned checkouts
+      run: |
+        set -euo pipefail
+        sudo apt-get update
+        sudo apt-get install -y ninja-build
+        unset PIP_REPORT
+        test "$(git -C _openobsw rev-parse HEAD)" = '44ceb71a016f0541ff7a0aa74191e13bafdb59c1'
+        test "$(git -C _opensvf rev-parse HEAD)" = '667d3eadcb0bbd7814ac324b99946c4ed2f11f23'
+        python -m pip install --no-deps --no-build-isolation -e ./_openobsw/srdb -e ./_opensvf
+        python -m pip check
+        python -m pip freeze --all > "$OF_CI_ROOT/evidence/native-freeze.txt"
+        { cc --version; cmake --version; ninja --version; git --version; } > "$OF_CI_ROOT/evidence/native-toolchain.txt"
+    - name: Historical native controls and all product examples
+      run: |
+        set -euo pipefail
+        source .github/scripts/managed_install.sh
+        export OPENOBSW_ROOT="$GITHUB_WORKSPACE/_openobsw" OPENSVF_ROOT="$GITHUB_WORKSPACE/_opensvf"
+        export OF_EXAMPLE_WORK_ROOT="$OF_CI_ROOT/examples"
+        E="$OF_CI_ROOT/evidence"
+        command -v orbitfabric-openobsw-opensvf | grep -Fx "$OF_MANAGED_ROOT/venv/bin/orbitfabric-openobsw-opensvf"
+        bash .github/scripts/openobsw-target-compatibility.sh 2>&1 | tee "$E/historical-obsw.log"
+        bash .github/scripts/opensvf-target-compatibility.sh 2>&1 | tee "$E/historical-svf.log"
+        bash examples/01-mission-contract-projection/run.sh 2>&1 | tee "$E/examples-01.log"
+        bash examples/02-scenario-verification-projection/run.sh 2>&1 | tee "$E/examples-02.log"
+        bash examples/03-closed-loop-ping/run.sh 2>&1 | tee "$E/examples-03.log"
+        source .github/scripts/managed_remove.sh
+        python .github/scripts/ci_support.py gate historical-obsw "$E/historical-obsw.log" /tmp/orbitfabric-openobsw-target-compatibility/evidence "$E/managed"
+        python .github/scripts/ci_support.py gate historical-svf "$E/historical-svf.log" /tmp/orbitfabric-opensvf-target-compatibility/evidence "$E/managed"
+        python .github/scripts/ci_support.py gate examples-01 "$E/examples-01.log" "$OF_EXAMPLE_WORK_ROOT/01-mission-contract-projection" "$E/managed"
+        python .github/scripts/ci_support.py gate examples-02 "$E/examples-02.log" "$OF_EXAMPLE_WORK_ROOT/02-scenario-verification-projection" "$E/managed"
+        python .github/scripts/ci_support.py gate examples-03 "$E/examples-03.log" "$OF_EXAMPLE_WORK_ROOT/03-closed-loop-ping/native-evidence" "$OF_EXAMPLE_WORK_ROOT/03-closed-loop-ping/project-output" "$OF_EXAMPLE_WORK_ROOT/03-closed-loop-ping/verification-output" "$E/managed"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: of-evidence-${{ github.run_id }}-${{ github.run_attempt }}-historical-native-and-examples
+        path: ${{ runner.temp }}/of-ci/evidence
+        if-no-files-found: error
   installed-lifecycle:
-    needs: checks
-    runs-on: ubuntu-latest
-
+    runs-on: ubuntu-24.04
+    needs: canonical-build
     steps:
-      - name: Checkout adapter
-        uses: actions/checkout@v4
-
-      - name: Checkout exact OrbitFabric Core baseline
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ env.ORBITFABRIC_CORE_REPOSITORY }}
-          ref: ${{ env.ORBITFABRIC_CORE_REF }}
-          path: _orbitfabric_core
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install host tooling and exact Core baseline
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install build
-          python -m pip install ./_orbitfabric_core
-
-      - name: Run installed lifecycle control
-        run: bash .github/scripts/installed-lifecycle.sh
-
-      - name: Upload installed lifecycle evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: openobsw-opensvf-adapter-installed-lifecycle
-          path: /tmp/orbitfabric-openobsw-opensvf-installed-lifecycle/evidence
-          if-no-files-found: warn
-
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Acquire exact role dependencies
+      run: |
+        python .github/scripts/ci_support.py setup host
+    - uses: actions/download-artifact@v4
+      with:
+        name: ${{ needs.canonical-build.outputs.artifact }}
+        path: ${{ runner.temp }}/of-ci/candidate
+    - name: Verify exact canonical handoff
+      run: |
+        python .github/scripts/ci_support.py handoff
+      env: *id001
+    - name: Run original source-removal lifecycle
+      run: |
+        set -euo pipefail
+        E="$OF_CI_ROOT/evidence"
+        bash .github/scripts/installed-lifecycle.sh 2>&1 | tee "$E/lifecycle.log"
+        python .github/scripts/ci_support.py gate installed-lifecycle "$E/lifecycle.log" /tmp/orbitfabric-openobsw-opensvf-installed-lifecycle/evidence
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: of-evidence-${{ github.run_id }}-${{ github.run_attempt }}-installed-lifecycle
+        path: ${{ runner.temp }}/of-ci/evidence
+        if-no-files-found: error
   release-proof:
-    needs: installed-lifecycle
-    runs-on: ubuntu-latest
-
+    runs-on: ubuntu-24.04
+    needs: canonical-build
     steps:
-      - name: Checkout adapter
-        uses: actions/checkout@v4
-
-      - name: Checkout exact OrbitFabric Core baseline
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ env.ORBITFABRIC_CORE_REPOSITORY }}
-          ref: ${{ env.ORBITFABRIC_CORE_REF }}
-          path: _orbitfabric_core
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install host tooling and exact Core baseline
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install build
-          python -m pip install ./_orbitfabric_core
-
-      - name: Run provider-neutral release proof
-        run: bash .github/scripts/release-proof.sh
-
-      - name: Upload release proof evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: openobsw-opensvf-adapter-release-proof
-          path: /tmp/orbitfabric-openobsw-opensvf-release-proof/evidence
-          if-no-files-found: warn
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Acquire exact role dependencies
+      run: |
+        python .github/scripts/ci_support.py setup host
+    - uses: actions/download-artifact@v4
+      with:
+        name: ${{ needs.canonical-build.outputs.artifact }}
+        path: ${{ runner.temp }}/of-ci/candidate
+    - name: Verify exact canonical handoff
+      run: |
+        python .github/scripts/ci_support.py handoff
+      env: *id001
+    - name: Run original Project Lock and release proof
+      run: |
+        set -euo pipefail
+        E="$OF_CI_ROOT/evidence"
+        bash .github/scripts/release-proof.sh 2>&1 | tee "$E/release-proof.log"
+        cmp "$OF_CANDIDATE_DESCRIPTOR" /tmp/orbitfabric-openobsw-opensvf-release-proof/evidence/adapter-release.json
+        python .github/scripts/ci_support.py gate release-proof "$E/release-proof.log" /tmp/orbitfabric-openobsw-opensvf-release-proof/evidence
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: of-evidence-${{ github.run_id }}-${{ github.run_attempt }}-release-proof
+        path: ${{ runner.temp }}/of-ci/evidence
+        if-no-files-found: error
+  bindings-and-negatives:
+    runs-on: ubuntu-24.04
+    needs: canonical-build
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: lipofefeyt/openobsw
+        ref: a4c56715cbf57e34d7812b71a4d5f32cf9285b18
+        path: _openobsw
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/checkout@v4
+      with:
+        repository: lipofefeyt/opensvf
+        ref: 9bf3f3a29696f695a6406080ad4436cb4a5154fc
+        path: _opensvf
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Acquire exact role dependencies
+      run: |
+        python .github/scripts/ci_support.py setup host
+    - uses: actions/download-artifact@v4
+      with:
+        name: ${{ needs.canonical-build.outputs.artifact }}
+        path: ${{ runner.temp }}/of-ci/candidate
+    - name: Verify exact canonical handoff
+      run: |
+        python .github/scripts/ci_support.py handoff
+      env: *id001
+    - name: Reviewed guard and installed negative regression
+      run: |
+        bash .github/scripts/bindings_ci.sh
+      env:
+        ORBITFABRIC_QUALIFICATION_ORACLE_URL: ${{ vars.ORBITFABRIC_QUALIFICATION_ORACLE_URL }}
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: of-evidence-${{ github.run_id }}-${{ github.run_attempt }}-bindings-and-negatives
+        path: ${{ runner.temp }}/of-ci/evidence
+        if-no-files-found: error
+  reproducibility:
+    runs-on: ubuntu-24.04
+    needs: canonical-build
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Acquire exact role dependencies
+      run: |
+        python .github/scripts/ci_support.py setup host
+    - uses: actions/download-artifact@v4
+      with:
+        name: ${{ needs.canonical-build.outputs.artifact }}
+        path: ${{ runner.temp }}/of-ci/candidate
+    - name: Verify exact canonical handoff
+      run: |
+        python .github/scripts/ci_support.py handoff
+      env: *id001
+    - name: Independent rebuild, comparison only
+      run: |
+        python .github/scripts/ci_support.py reproduce
+        python .github/scripts/ci_support.py gate reproducibility "$OF_CI_ROOT/evidence/reproducibility.json"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: of-evidence-${{ github.run_id }}-${{ github.run_attempt }}-reproducibility
+        path: ${{ runner.temp }}/of-ci/evidence
+        if-no-files-found: error
+  qualification-summary:
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    needs:
+    - source-311
+    - source-312
+    - canonical-build
+    - installed-id-311
+    - installed-id-312
+    - historical-native-and-examples
+    - installed-lifecycle
+    - release-proof
+    - bindings-and-negatives
+    - reproducibility
+    if: always()
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Check prerequisite job outcomes
+      run: |
+        python - <<'PYTHON'
+        import json,os
+        r=json.loads(os.environ['NEEDS_JSON'])
+        assert len(r)==10 and all(v['result']=='success' for v in r.values()),r
+        PYTHON
+      env:
+        NEEDS_JSON: ${{ toJSON(needs) }}
+    - uses: actions/download-artifact@v4
+      with:
+        pattern: of-evidence-${{ github.run_id }}-${{ github.run_attempt }}-*
+        path: ${{ runner.temp }}/of-acceptance
+    - uses: actions/download-artifact@v4
+      with:
+        name: of-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/of-acceptance/of-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+    - name: Acceptance control regression
+      run: python -m unittest discover -s .github/scripts -p test_acceptance.py -v
+    - name: Join actual scheduler and sealed evidence
+      run: |
+        python .github/scripts/acceptance.py "$RUNNER_TEMP/of-acceptance" "$RUNNER_TEMP/acceptance.json"
+      env:
+        NEEDS_JSON: ${{ toJSON(needs) }}
+        GH_TOKEN: ${{ github.token }}
+    - uses: actions/upload-artifact@v4
+      with:
+        name: of-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/acceptance.json
+        if-no-files-found: error

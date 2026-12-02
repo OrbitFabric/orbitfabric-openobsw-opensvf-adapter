@@ -35,6 +35,22 @@ The `verification_projection` operation additionally validates the supplied Scen
 
 Because that operation intentionally uses the OrbitFabric runtime, the adapter declares the Core dependency explicitly. It does not rely on an ambient host installation merely because Adapter Manager launched the managed environment.
 
+For the unreleased 0.1.2.dev0 candidate, the same historical Core commit is also
+pinned by the SHA-256 of its source ZIP. This is a transitional exception: the
+commit is six commits beyond the v1.2.0 tag despite reporting version 1.2.0.
+Do not replace it by an unconstrained nominal version or the tag. A changed
+source archive must fail acquisition, even if its Git contents appear unchanged.
+Future migrations should prefer exact published Core release wheels.
+
+The qualification workflow uses separate source, host, managed, build and
+historical-native dependency locks for the supported Python versions. The locks
+under `.github/dependencies/` identify concrete bytes for the qualification lane;
+ordinary package metadata still describes the implementation's actual requirements.
+The historical Core producer/host/managed role is 4377; new binding inputs are
+frozen, reviewed exports from Core 1.3.0/d020. No PoC runtime is installed as an
+adapter dependency. Internet access to explicitly admitted inputs is allowed;
+this is not an air-gapped or OS-wide hermeticity claim.
+
 ## OpenOBSW is not an adapter runtime dependency
 
 Normal adapter execution does not import or build OpenOBSW.

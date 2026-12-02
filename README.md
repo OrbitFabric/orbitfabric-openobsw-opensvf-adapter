@@ -1,310 +1,73 @@
 # OrbitFabric OpenOBSW/OpenSVF Adapter
 
-**Current published release:** [`v0.1.1`](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/releases/tag/v0.1.1) (2026-09-25), indexed in the [OrbitFabric Adapter Catalog](https://github.com/OrbitFabric/orbitfabric-adapter-catalog). New releases use the canonical `github.com/OrbitFabric` authority; historical identities remain unchanged. Publishing an adapter does not promote Core-owned lifecycle and integration contracts from candidate maturity.
+Integration adapter connecting [OrbitFabric](https://github.com/OrbitFabric/orbitfabric) mission contracts with the native integration and validation surfaces of [OpenOBSW](https://github.com/lipofefeyt/openobsw) and [OpenSVF](https://github.com/lipofefeyt/opensvf).
 
-Integration adapter connecting [OrbitFabric](https://github.com/OrbitFabric/orbitfabric) mission contracts with the native integration and validation surfaces provided by [OpenOBSW](https://github.com/lipofefeyt/openobsw) and [OpenSVF](https://github.com/lipofefeyt/opensvf).
+**Version status:** This development tree (`0.1.2.dev0`) prepares the next release, `0.1.2`. The current published release is [v0.1.1](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/releases/tag/v0.1.1), available through the [OrbitFabric Adapter Catalog](https://github.com/OrbitFabric/orbitfabric-adapter-catalog). Existing native target bindings are new in this development tree; they are not available in v0.1.1. See the [release checklist](docs/releases/0.1.2.dev0-review.md) for acceptance status.
 
-OrbitFabric, OpenOBSW and OpenSVF remain independent systems. OrbitFabric Core owns generic mission and integration contracts, this adapter owns target-specific projection, and the downstream projects own their native runtime and validation semantics.
+## What the adapter does
 
-> **Release history:** `v0.1.1` is the current published post-migration identity-normalization patch; projection behavior and pinned downstream compatibility are unchanged. Historical `v0.1.0` remains published with its original FAROTECH Source Coordinate and its separately documented post-publication Adapter Manager / external greenfield acceptance. The current Catalog indexes both exact releases without rewriting historical identity.
+| Operation | Purpose | Output |
+| --- | --- | --- |
+| `project` | Project supported mission contracts into additive native resources. | C contract header, additive SRDB contribution, Integration Result |
+| `verification_projection` | Project supported Scenario intent into explicit downstream verification assets. | Verification Projection Plan, OpenSVF spacecraft/campaign/Procedure assets, Integration Result |
+| `existing_target_bindings` | Associate Core entities with already-existing native parameter and event definitions without allocating new identifiers. | Binding Artifact and Integration Result, including native representation and provenance |
 
-## Choose your path
-
-### I want to use the adapter
-
-Use the released adapter through **OrbitFabric Adapter Manager**.
+OrbitFabric Core owns mission intent and generic integration contracts. The adapter owns target-specific projection. OpenOBSW and OpenSVF own downstream execution and validation. The adapter does not replace flight software, run a spacecraft recovery controller or redefine downstream semantics.
 
 ```text
-OrbitFabric Core
-    -> published adapter release
-    -> Adapter Manager install
-    -> verify
-    -> execute
-    -> product examples
+OrbitFabric Mission Model / Scenario
+    -> Core Integration Input Set
+    -> Adapter + target-specific Profile
+        -> additive OpenOBSW contract and SRDB contribution
+        -> OpenSVF verification assets
+        -> read-only bindings to existing native definitions
+    -> downstream consumers and evidence
 ```
 
-You do **not** need to clone this repository to install the adapter, run `pip install -e`, build a wheel or construct a Release Descriptor.
+## Use the adapter
 
-Start with **[Getting Started](docs/getting-started.md)**.
+Install a published adapter through OrbitFabric Adapter Manager. The [Getting Started guide](docs/getting-started.md) explains the Catalog-based installation path. Building a wheel or installing this repository in editable mode is not required for normal consumers.
 
-### I want to try the adapter
+The repository provides four product examples:
 
-The repository contains three progressive product examples:
+1. [Mission Contract Projection](docs/examples/mission-contract-projection.md): Mission Model to C contract and additive SRDB contribution.
+2. [Scenario Verification Projection](docs/examples/scenario-verification-projection.md): Scenario to OpenSVF-native assets.
+3. [Closed-Loop Ping](docs/examples/closed-loop-ping.md): native OpenOBSW simulator and OpenSVF campaign execution.
+4. [Existing Native Target Bindings](examples/04-existing-target-bindings/README.md): read-only association with existing SRDB definitions using two independent example models. Requires the new adapter version; the supported guard and reference fixture are documented in the [bindings guide](docs/existing-target-bindings.md).
 
-1. **[Mission Contract Projection](docs/examples/mission-contract-projection.md)**  
-   Mission Model -> Core Integration Input Set -> OpenOBSW-facing contract and additive SRDB contribution.
+The first three examples retain the historical target baseline. The fourth uses a separate pinned native pair; it does not generate or execute a SIL campaign.
 
-2. **[Scenario Verification Projection](docs/examples/scenario-verification-projection.md)**  
-   OrbitFabric Scenario -> explicit Verification Projection Plan -> OpenSVF-native assets.
+## Compatibility
 
-3. **[Closed-Loop Ping](docs/examples/closed-loop-ping.md)**  
-   Same authored inputs -> target-owned SRDB composition -> OpenOBSW `obsw_sim` -> native OpenSVF campaign -> CampaignReport.
+| Scope | OrbitFabric Core | OpenOBSW | OpenSVF |
+| --- | --- | --- | --- |
+| Historical projection and native verification | `4377d6656c62aa1dc19a7ed81d2de872b6b22ccd` | `44ceb71a016f0541ff7a0aa74191e13bafdb59c1` (`obsw-srdb` 0.1.0) | `667d3eadcb0bbd7814ac324b99946c4ed2f11f23` (1.0.0) |
+| Existing native target bindings (development) | Core input producer 1.3.0 `d0206f11d31922581a05b96ee76d05bf7b0d6870` for the two reference models; adapter runtime `4377d665...` | `a4c56715cbf57e34d7812b71a4d5f32cf9285b18` (v0.20) | `9bf3f3a29696f695a6406080ad4436cb4a5154fc` (v1.3.0) |
 
-In consumer mode the example runners use an adapter instance already installed through Adapter Manager.
+The second row describes the binding regression scope only, not a wider compatibility claim for `project` or `verification_projection`. The new development tree has local qualification evidence; its consolidated CI and release acceptance remain pending. See [Runtime Dependencies](docs/runtime-dependencies.md) and [Integration Coverage](docs/integration-coverage.md).
 
-Start with **[Examples](docs/examples/index.md)**.
-
-### I want to develop or contribute
-
-Clone the repository and use the development environment:
+## Develop or contribute
 
 ```bash
 git clone https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter.git
 cd orbitfabric-openobsw-opensvf-adapter
-
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-The direct adapter console command:
-
-```text
-orbitfabric-openobsw-opensvf
-```
-
-is primarily a contributor/development surface. Normal consumers should use `orbitfabric adapter ...` through Adapter Manager.
-
-Start with **[Developer / Contributor Guide](docs/development.md)** and [CONTRIBUTING.md](CONTRIBUTING.md).
-
-### I maintain or publish the adapter
-
-Release construction is a separate maintainer/publisher responsibility:
-
-```text
-accepted main commit
-    -> tag
-    -> wheel
-    -> adapter-release.json
-    -> SHA256SUMS
-    -> local proof
-    -> immutable GitHub Release
-    -> published-asset verification
-    -> external greenfield acceptance
-```
-
-A normal consumer must never need to perform these steps.
-
-Start with **[Maintainer / Publisher Guide](docs/publishing.md)** and [Release Lifecycle](docs/release-lifecycle.md).
-
-## What the adapter does
-
-The current product baseline:
-
-- consumes a coherent OrbitFabric Core Integration Input Set;
-- validates an OpenOBSW/OpenSVF-specific Projection Profile;
-- resolves target-specific bindings and compatibility facts;
-- projects supported telemetry, housekeeping packets, commands and events;
-- generates an OpenOBSW-facing C contract header;
-- generates an additive `obsw-srdb` contribution without modifying the OpenOBSW checkout;
-- emits Core-conformant Integration Results with provenance and coverage;
-- projects the supported subset of OrbitFabric Scenario intent into an explicit Verification Projection Plan;
-- materializes the plan into native OpenSVF spacecraft, campaign and Procedure assets;
-- fails explicitly when required compatibility or semantic information is unavailable.
-
-The adapter does **not** replace OpenOBSW, generate OpenOBSW runtime logic, replace OpenSVF campaign execution, redefine YAMCS semantics or make OrbitFabric Core aware of OpenOBSW/OpenSVF-specific concepts.
-
-## Integration boundary
-
-```text
-OrbitFabric Mission Model
-        |
-        v
-OrbitFabric Core
-Integration Input Set
-        |
-        + Projection Profile
-        |
-        v
-OpenOBSW/OpenSVF Adapter
-        |
-        +--------------------------+
-        |                          |
-        v                          v
-OpenOBSW-facing              OpenSVF-native
-contract + SRDB              verification assets
-contribution                       |
-        |                          v
-        v                       OpenSVF
-     OpenOBSW                       |
-                                   v
-                             native evidence
-```
-
-The ownership rule is simple:
-
-```text
-OrbitFabric owns intent and generic contract.
-The adapter owns projection.
-OpenOBSW and OpenSVF own downstream execution and validation.
-Evidence retains provenance across the boundary.
-```
-
-## Consumer execution model
-
-After installing a published release through Adapter Manager, the main operations are executed through Core.
-
-### Project
-
-```bash
-orbitfabric adapter execute "$ORBITFABRIC_ADAPTER_INSTANCE_ID" \
-  --operation project \
-  --input-set-manifest <integration_input_manifest.json> \
-  --profile <projection-profile.yaml> \
-  --output-dir <output-directory>
-```
-
-Representative outputs:
-
-```text
-integration_result.json
-flight_software/mission_contract.h
-obsw_srdb_contribution/
-```
-
-### Verification projection
-
-```bash
-orbitfabric adapter execute "$ORBITFABRIC_ADAPTER_INSTANCE_ID" \
-  --operation verification_projection \
-  --input-set-manifest <integration_input_manifest.json> \
-  --profile <projection-profile.yaml> \
-  --operation-input scenario=<scenario.yaml> \
-  --output-dir <output-directory>
-```
-
-Representative outputs:
-
-```text
-integration_result.json
-verification_projection/verification_projection_plan.json
-verification_projection/opensvf/
-```
-
-The current `verification_projection` release is intentionally conservative. Unsupported Scenario semantics remain explicit rather than being silently reinterpreted.
-
-## Adapter identity
-
-```text
-repository       orbitfabric-openobsw-opensvf-adapter
-distribution     orbitfabric-openobsw-opensvf-adapter
-python package   orbitfabric_openobsw_opensvf_adapter
-adapter.id       orbitfabric-openobsw-opensvf
-integration.id   orbitfabric-openobsw-opensvf
-logical key      orbitfabric/openobsw-opensvf
-version          0.1.1
-```
-
-The current published Source Coordinate is `github.com/OrbitFabric:orbitfabric/openobsw-opensvf@0.1.1`. The `v0.1.0` coordinate `github.com/FAROTECH:orbitfabric/openobsw-opensvf@0.1.0` remains historical and unchanged.
-
-The release is classified as an **OrbitFabric-maintained stable adapter**. It is not yet described as registry-classified official because the generic OrbitFabric publisher/registry governance layer has not been promoted.
-
-## Validated compatibility baselines
-
-| System | Validated baseline |
-| --- | --- |
-| OrbitFabric Core | `4377d6656c62aa1dc19a7ed81d2de872b6b22ccd` |
-| OpenOBSW | `44ceb71a016f0541ff7a0aa74191e13bafdb59c1` |
-| `obsw-srdb` | package `0.1.0` at the validated OpenOBSW baseline |
-| OpenSVF | `667d3eadcb0bbd7814ac324b99946c4ed2f11f23`, package metadata `1.0.0` |
-
-Compatibility is evidence-backed. Changing a pinned downstream baseline is not a documentation-only change.
-
-## Validation model
-
-The source baseline is accepted through multiple independent evidence layers:
-
-```text
-Core contract conformance
-        +
-adapter-owned tests
-        +
-OpenOBSW / SRDB native compatibility
-        +
-OpenSVF native compatibility
-        +
-installed Adapter Manager lifecycle
-        +
-release / Project Lock proof
-        +
-publisher release-only proof
-        +
-consumer-facing product examples
-        +
-native closed-loop CampaignReport evidence
-```
-
-Core conformance does not substitute for downstream-native acceptance.
-
-## Repository structure
-
-```text
-src/
-    adapter implementation and packaged resources
-
-examples/
-    user-facing reference inputs and runnable product examples
-
-tests/
-    adapter, contract and compatibility regression controls
-
-coverage/
-    Integration Coverage Matrix
-
-docs/
-    user, developer and publisher documentation
-
-tools/
-    consistency and release tooling
-
-.github/
-    CI, compatibility, lifecycle, release and product-example controls
-```
+The direct `orbitfabric-openobsw-opensvf` console command is a contributor/development surface. See the [Developer Guide](docs/development.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [Testing and Conformance](docs/testing-and-conformance.md).
 
 ## Documentation
 
-The documentation is deliberately organized by role:
-
-### User
-
-- [Getting Started](docs/getting-started.md)
-- [Examples](docs/examples/index.md)
-- [Projection Profile and Bindings](docs/projection-profile-and-bindings.md)
-- [Runtime Dependencies](docs/runtime-dependencies.md)
-- [Integration Coverage](docs/integration-coverage.md)
-
-### Developer / Contributor
-
-- [Developer / Contributor Guide](docs/development.md)
-- [Repository Anatomy](docs/repository-anatomy.md)
+- [Getting Started](docs/getting-started.md) and [Examples](docs/examples/index.md)
 - [Architecture and Ownership](docs/architecture-and-ownership.md)
-- [Integration Contracts](docs/integration-contracts.md)
-- [Testing and Conformance](docs/testing-and-conformance.md)
+- [Integration Contracts](docs/integration-contracts.md) and [Projection Profile and Bindings](docs/projection-profile-and-bindings.md)
+- [Existing Native Target Bindings](docs/existing-target-bindings.md)
+- [Adapter Identity](docs/adapter-identity.md), [Repository Anatomy](docs/repository-anatomy.md) and [Evidence and Traceability](docs/evidence-and-traceability.md)
+- [Release Lifecycle](docs/release-lifecycle.md), [Maintainer / Publisher Guide](docs/publishing.md) and [Changelog](CHANGELOG.md)
 
-### Release
-
-- [0.1.1 release notes](docs/releases/0.1.1.md)
-- [0.1.0 historical publication](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/releases/tag/v0.1.0)
-
-### Maintainer / Publisher
-
-- [Maintainer / Publisher Guide](docs/publishing.md)
-- [Release Lifecycle](docs/release-lifecycle.md)
-- [Adapter Readiness Checklist](docs/adapter-readiness-checklist.md)
-- [Evidence and Traceability](docs/evidence-and-traceability.md)
-
-Documentation is built with MkDocs and validated with `mkdocs build --strict` in CI.
-
-## Historical PoC
-
-The preceding engineering investigation remains historical evidence. PoC Stage numbering, experiments and temporary runtime scaffolding are intentionally not product architecture.
-
-Only durable adapter behavior, target resources, compatibility requirements and regression evidence are retained here.
-
-## Project relationships
-
-OpenOBSW and OpenSVF are independent upstream projects. This adapter integrates with their native interfaces without transferring ownership of downstream semantics to OrbitFabric.
+The logical product key is `orbitfabric/openobsw-opensvf`. Historical release coordinates remain unchanged. Publishing a product release does not promote Core-owned candidate contracts to stable maturity.
 
 ## License
 

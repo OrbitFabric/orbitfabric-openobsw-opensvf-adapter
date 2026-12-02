@@ -1,0 +1,48 @@
+kind: orbitfabric.openobsw_opensvf.existing_target_binding_profile
+profile_version: 0.3-existing-target-candidate
+profile:
+  id: g1-safe-evidence-existing-targets
+  version: 0.2.0
+  description: G1 thermal evidence semantic binding to the existing native SRDB
+integration:
+  id: orbitfabric-openobsw-opensvf
+intent: read_only_existing_targets
+compatibility:
+  openobsw_commit: a4c56715cbf57e34d7812b71a4d5f32cf9285b18
+  opensvf_commit: 9bf3f3a29696f695a6406080ad4436cb4a5154fc
+severity_map:
+  info: INFO
+  warning: MEDIUM
+  error: HIGH
+  critical: HIGH
+bindings:
+  - id: tm.temperature
+    source: {domain: telemetry, id: obc.temperature_raw}
+    target: {domain: parameter, id: 1, name: obc_temperature, hk_sid: 1}
+    verification:
+      representation: scalar
+      source_unit: raw_count
+      target_unit: degC
+      conversion: {type: linear, slope: 0.1, offset: -40.0}
+      limit_check: {core_key: critical_high, native_key: hard_high}
+      fault_check: {id: obc.thermal_high_fault, operator: ">", emits_event: obc.thermal_hard_limit}
+  - id: tm.mode
+    source: {domain: telemetry, id: obc.mode}
+    target: {domain: parameter, id: 16385, name: obc_mode, hk_sid: 3}
+    verification:
+      representation: enum
+      enum_map: {NOMINAL: 2, SAFE: 1}
+  - id: event.thermal_limit
+    source: {domain: events, id: obc.thermal_hard_limit}
+    target: {domain: event, id: 81, name: temperature_hard_limit}
+    verification:
+      representation: event
+      safe_trigger: true
+      aux_types: [float32]
+  - id: event.safe_entry
+    source: {domain: events, id: obc.safe_entry}
+    target: {domain: event, id: 2, name: safe_mode_entry}
+    verification:
+      representation: event
+      safe_trigger: false
+      aux_types: []

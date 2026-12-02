@@ -9,6 +9,8 @@ from pathlib import Path
 from orbitfabric.adapter_manager import ProjectLockService
 from orbitfabric.conformance.adapter_release import load_release_descriptor
 
+from tests.c2_wheel_fixture import make_wheel
+
 AUTHORITY = "github.com/OrbitFabric"
 PUBLISHER = "orbitfabric"
 ADAPTER_NAME = "openobsw-opensvf"
@@ -32,8 +34,7 @@ def _release_command(wheel: Path, output: Path) -> list[str]:
 
 
 def test_release_bundle_builder_produces_core_conformant_exact_identity(tmp_path: Path) -> None:
-    wheel = tmp_path / "openobsw-opensvf-adapter.whl"
-    wheel.write_bytes(b"exact-openobsw-opensvf-wheel-bytes")
+    wheel = make_wheel(tmp_path)
     output = tmp_path / "release"
 
     subprocess.run(_release_command(wheel, output), check=True)
@@ -66,8 +67,7 @@ def test_release_bundle_builder_produces_core_conformant_exact_identity(tmp_path
 def test_release_only_builder_omits_project_lock_and_sums_publisher_assets(
     tmp_path: Path,
 ) -> None:
-    wheel = tmp_path / "openobsw-opensvf-adapter.whl"
-    wheel.write_bytes(b"publisher-release-wheel")
+    wheel = make_wheel(tmp_path)
     output = tmp_path / "release"
 
     subprocess.run(_release_command(wheel, output) + ["--release-only"], check=True)
@@ -104,8 +104,7 @@ def test_release_bundle_builder_rejects_missing_artifact(tmp_path: Path) -> None
 
 
 def test_release_bundle_is_json_serializable(tmp_path: Path) -> None:
-    wheel = tmp_path / "adapter.whl"
-    wheel.write_bytes(b"wheel")
+    wheel = make_wheel(tmp_path)
     output = tmp_path / "release"
 
     subprocess.run(_release_command(wheel, output), check=True)

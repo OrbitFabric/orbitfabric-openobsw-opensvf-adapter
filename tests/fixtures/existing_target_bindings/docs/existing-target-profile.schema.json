@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R1-08 candidate: existing native target binding profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "profile_version",
+    "profile",
+    "integration",
+    "intent",
+    "compatibility",
+    "severity_map",
+    "bindings"
+  ],
+  "properties": {
+    "kind": {
+      "const": "orbitfabric.openobsw_opensvf.existing_target_binding_profile"
+    },
+    "profile_version": {
+      "const": "0.3-existing-target-candidate"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "const": "orbitfabric-openobsw-opensvf"
+        }
+      }
+    },
+    "intent": {
+      "const": "read_only_existing_targets"
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "openobsw_commit",
+        "opensvf_commit"
+      ],
+      "properties": {
+        "openobsw_commit": {
+          "$ref": "#/$defs/commit"
+        },
+        "opensvf_commit": {
+          "$ref": "#/$defs/commit"
+        }
+      }
+    },
+    "severity_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "info",
+        "warning",
+        "error",
+        "critical"
+      ],
+      "properties": {
+        "info": {
+          "$ref": "#/$defs/severity"
+        },
+        "warning": {
+          "$ref": "#/$defs/severity"
+        },
+        "error": {
+          "$ref": "#/$defs/severity"
+        },
+        "critical": {
+          "$ref": "#/$defs/severity"
+        }
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/binding"
+      }
+    }
+  },
+  "$defs": {
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "severity": {
+      "enum": [
+        "INFO",
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "id"
+      ],
+      "properties": {
+        "domain": {
+          "enum": [
+            "telemetry",
+            "events"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "id",
+        "name"
+      ],
+      "properties": {
+        "domain": {
+          "enum": [
+            "parameter",
+            "event"
+          ]
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hk_sid": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 255
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "domain": {
+                "const": "parameter"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "hk_sid"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "domain": {
+                "const": "event"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "hk_sid"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core_key",
+        "native_key"
+      ],
+      "properties": {
+        "core_key": {
+          "enum": [
+            "critical_high",
+            "critical_low"
+          ]
+        },
+        "native_key": {
+          "enum": [
+            "hard_high",
+            "hard_low"
+          ]
+        }
+      }
+    },
+    "fault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "operator"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator": {
+          "enum": [
+            ">",
+            "<"
+          ]
+        },
+        "emits_event": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "conversion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "slope",
+        "offset"
+      ],
+      "properties": {
+        "type": {
+          "const": "linear"
+        },
+        "slope": {
+          "type": "number"
+        },
+        "offset": {
+          "type": "number"
+        }
+      }
+    },
+    "scalar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "representation",
+        "source_unit",
+        "target_unit"
+      ],
+      "properties": {
+        "representation": {
+          "const": "scalar"
+        },
+        "source_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conversion": {
+          "$ref": "#/$defs/conversion"
+        },
+        "limit_check": {
+          "$ref": "#/$defs/limit"
+        },
+        "fault_check": {
+          "$ref": "#/$defs/fault"
+        }
+      }
+    },
+    "enum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "representation",
+        "enum_map"
+      ],
+      "properties": {
+        "representation": {
+          "const": "enum"
+        },
+        "enum_map": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "representation",
+        "safe_trigger",
+        "aux_types"
+      ],
+      "properties": {
+        "representation": {
+          "const": "event"
+        },
+        "safe_trigger": {
+          "type": "boolean"
+        },
+        "aux_types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "uint8",
+              "uint16",
+              "uint32",
+              "int8",
+              "int16",
+              "int32",
+              "float32"
+            ]
+          }
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "target",
+        "verification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "verification": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/scalar"
+            },
+            {
+              "$ref": "#/$defs/enum"
+            },
+            {
+              "$ref": "#/$defs/event"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

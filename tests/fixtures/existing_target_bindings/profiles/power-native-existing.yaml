@@ -1,0 +1,34 @@
+kind: orbitfabric.openobsw_opensvf.existing_target_binding_profile
+profile_version: 0.3-existing-target-candidate
+profile:
+  id: reference-power-monitor-existing-targets
+  version: 0.2.0
+  description: Independent synthetic mission using existing power telemetry and S5 fault event
+integration:
+  id: orbitfabric-openobsw-opensvf
+intent: read_only_existing_targets
+compatibility:
+  openobsw_commit: a4c56715cbf57e34d7812b71a4d5f32cf9285b18
+  opensvf_commit: 9bf3f3a29696f695a6406080ad4436cb4a5154fc
+severity_map:
+  info: INFO
+  warning: MEDIUM
+  error: HIGH
+  critical: HIGH
+bindings:
+  - id: tm.bus_voltage
+    source: {domain: telemetry, id: obc.bus_voltage_mv}
+    target: {domain: parameter, id: 2, name: obc_voltage_3v3, hk_sid: 1}
+    verification:
+      representation: scalar
+      source_unit: mV
+      target_unit: mV
+      limit_check: {core_key: critical_low, native_key: hard_low}
+      fault_check: {id: obc.low_voltage_fault, operator: "<", emits_event: obc.bus_voltage_low}
+  - id: event.power_fault
+    source: {domain: events, id: obc.bus_voltage_low}
+    target: {domain: event, id: 32, name: power_fault_3v3}
+    verification:
+      representation: event
+      safe_trigger: true
+      aux_types: [float32]

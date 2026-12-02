@@ -4,7 +4,7 @@ This documentation describes the OrbitFabric adapter that projects selected miss
 
 OrbitFabric, OpenOBSW and OpenSVF remain independent systems. OrbitFabric Core owns generic mission and integration contracts, this adapter owns target-specific projection, and the downstream projects own their native execution and validation semantics.
 
-The current published release is [`v0.1.1`](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/releases/tag/v0.1.1), indexed under `github.com/OrbitFabric:orbitfabric/openobsw-opensvf@0.1.1` in the canonical Catalog. The earlier `v0.1.0` release and its historical FAROTECH identity remain unchanged. The exact Core, OpenOBSW and OpenSVF validation lane is unchanged, and release publication does not promote Core-owned contracts from candidate maturity.
+The current published release is [`v0.1.1`](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/releases/tag/v0.1.1), indexed under `github.com/OrbitFabric:orbitfabric/openobsw-opensvf@0.1.1` in the canonical Catalog. The earlier `v0.1.0` release and its historical FAROTECH identity remain unchanged. This development tree (`0.1.2.dev0`) adds existing native target bindings for the planned 0.1.2 release. It does not change the historical projection baseline. Release publication does not promote Core-owned contracts from candidate maturity.
 
 ## Choose your path
 
@@ -56,8 +56,9 @@ The examples are user-facing product paths, not a continuation of the historical
 1. [Mission Contract Projection](examples/mission-contract-projection.md)
 2. [Scenario Verification Projection](examples/scenario-verification-projection.md)
 3. [Closed-Loop Ping](examples/closed-loop-ping.md)
+4. [Existing Native Target Bindings](existing-target-bindings.md) (new in the development tree)
 
-They use Adapter Manager in consumer mode when an installed instance ID is provided.
+Examples 01 to 03 use Adapter Manager in consumer mode when an installed instance ID is provided. Example 04 uses the supported guarded path.
 
 ## Integration boundary
 

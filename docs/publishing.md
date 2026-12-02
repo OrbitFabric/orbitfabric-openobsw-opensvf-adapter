@@ -72,6 +72,15 @@ product examples through Adapter Manager
 native closed-loop evidence where claimed
 ```
 
+For the 0.1.2.dev0 candidate, require the consolidated workflow's
+`qualification-summary` on the exact tested source and wheel; the prior local
+qualification is not a substitute. Retain the canonical artifact and acceptance
+record. Before merging, update obsolete required-check names in the main branch
+ruleset to the verified final aggregate check. Preserve PR, deletion and
+non-fast-forward protections; do not disable protection to get a green merge.
+A new accepted main commit still requires its own qualification before release.
+See [Candidate review](releases/0.1.2.dev0-review.md) for open gates.
+
 Do not publish from a pull-request synthetic merge ref or from an unreviewed working tree.
 
 The reusable publication sequence and boundaries are documented in [Release Lifecycle](release-lifecycle.md).

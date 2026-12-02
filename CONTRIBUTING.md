@@ -39,14 +39,18 @@ If a change depends on a new downstream semantic assumption, add or update the c
 Run before opening a pull request:
 
 ```bash
-ruff check .
+ruff check src tests tools --exclude tools/guarded_execution
 python tools/check_adapter_consistency.py
 pytest -q
 python -m build --wheel
 mkdocs build --strict
 ```
 
-The stronger installed-lifecycle and release-proof shell scripts are CI controls. They intentionally exercise isolated Adapter Manager environments and exact release behavior.
+The stronger installed-lifecycle and release-proof shell scripts are CI controls.
+Run them only in disposable CI consumers: the historical lifecycle removes its
+consumer sources and acquisition inputs. The candidate's final qualification uses
+one canonical wheel and actual job outcomes. The byte-pinned host guard is checked
+by its dedicated regressions rather than restyled. See [Testing and Conformance](docs/testing-and-conformance.md).
 
 Use `tools/build_release_bundle.py` for local release construction. Use `--release-only` when constructing publisher-owned release material without a consumer Project Lock.
 

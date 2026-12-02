@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "orbitfabric-openobsw-opensvf-adapter"
-version = "0.1.1"
+version = "0.1.2.dev0"
 description = "OrbitFabric adapter for projecting mission contracts and verification intent into OpenOBSW/OpenSVF integration artifacts."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,7 +16,7 @@ dependencies = [
   "PyYAML>=6.0",
   "jsonschema>=4.23",
   "rfc8785>=0.1.4",
-  "orbitfabric @ https://github.com/OrbitFabric/orbitfabric/archive/4377d6656c62aa1dc19a7ed81d2de872b6b22ccd.zip"
+  "orbitfabric @ https://github.com/OrbitFabric/orbitfabric/archive/4377d6656c62aa1dc19a7ed81d2de872b6b22ccd.zip#sha256=c4b83a8383fe295bf9b208879eb7ec81d1716be753a2b2dbc4152e25773db721"
 ]
 
 [project.optional-dependencies]

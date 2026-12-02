@@ -210,7 +210,7 @@ The current release projects only the documented executable subset. Unsupported 
 
 ## 8. Try the product examples
 
-The repository provides three progressive examples:
+The published v0.1.1 supports three progressive examples. The development tree also includes [Existing Native Target Bindings](existing-target-bindings.md), which requires the new adapter version and is not part of this historical walkthrough:
 
 | Example | What it proves |
 | --- | --- |

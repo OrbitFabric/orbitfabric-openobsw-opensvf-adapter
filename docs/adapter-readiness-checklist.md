@@ -6,7 +6,7 @@ It complements OrbitFabric Core conformance. It does not replace it.
 
 ## 1. Identity
 
-Current stable release identity:
+Current published release identity (v0.1.1; historical v0.1.0 identity is unchanged):
 
 ```text
 repository       orbitfabric-openobsw-opensvf-adapter
@@ -15,7 +15,7 @@ python package   orbitfabric_openobsw_opensvf_adapter
 console command  orbitfabric-openobsw-opensvf
 adapter.id       orbitfabric-openobsw-opensvf
 integration.id   orbitfabric-openobsw-opensvf
-version          0.1.0
+version          0.1.1
 logical key      orbitfabric/openobsw-opensvf
 source authority github.com/OrbitFabric
 ```
@@ -35,7 +35,7 @@ Confirm that:
 - runtime dependencies are explicit;
 - installation does not depend on ambient `PYTHONPATH` or a source checkout.
 
-The current CI proves these properties through package checks and the isolated installed lifecycle.
+The published release evidence demonstrates these properties. For the unreleased candidate, require the canonical wheel package checks and isolated installed lifecycle in the consolidated qualification workflow.
 
 ## 3. Core integration contract
 
@@ -179,13 +179,13 @@ verify
 remove
 ```
 
-The stable release proof must use:
+For the current canonical source identity, the release proof must use the exact candidate version (not a historical version):
 
 ```text
 authority  github.com/OrbitFabric
 publisher  orbitfabric
 name       openobsw-opensvf
-version    0.1.0
+version    <exact candidate version>
 ```
 
 The publisher-only release construction must additionally prove that publication material contains:

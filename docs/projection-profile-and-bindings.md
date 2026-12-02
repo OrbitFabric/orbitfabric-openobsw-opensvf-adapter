@@ -197,3 +197,13 @@ operation-input requirements match the Manifest
 OpenOBSW/SRDB accepts generated project output
 OpenSVF accepts generated verification materialization
 ```
+
+## Separate read-only existing-target profile
+
+The `existing_target_bindings` operation uses a **separate adapter-specific
+profile**, not the additive `project` Profile. Its schema is
+`schemas/existing-target-profile-v0.3.schema.json` in the packaged Python
+module. See [Existing Target Bindings](existing-target-bindings.md).
+
+No new SRDB allocation, flight implementation, telemetry provenance or
+spacecraft recovery decision is implied by a successful mapping.
