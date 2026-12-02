@@ -8,5 +8,12 @@
   "oracle_reference_seal_sha256": "88860a482c4b382f96505d753f92230644cf2c4fd99a56e1d7a27a63ae63b0fb",
   "oracle_sha256": "69becd5feb19e28c202b1747951ffdefc4986a9e52e7bdde346d62dc21f30fc1",
   "scope": "Hash-locked local resolutions admitted as candidate inputs; CI must acquire the exact bytes and prove actual installations. Public path-neutral oracle v1 authorized 2026-12-02; original private archive is retained unchanged.",
-  "source_archive": "6161357caa6c1c93365c19593b2ddd3d73eb85d97341da1be78f3224cc8e57e2"
+  "source_archive": "6161357caa6c1c93365c19593b2ddd3d73eb85d97341da1be78f3224cc8e57e2",
+  "source_editable_build_dependency": {
+    "filename": "editables-0.6-py3-none-any.whl",
+    "reason": "Hatchling editable installation in source CI jobs",
+    "sha256": "d70e4698078a1d033e7786d9c64e5be070d058a67c21417024d38a58ac20aa43",
+    "source": "https://pypi.org/project/editables/0.6/",
+    "version": "0.6"
+  }
 }
