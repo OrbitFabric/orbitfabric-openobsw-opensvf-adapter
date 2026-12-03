@@ -1,6 +1,6 @@
 # Existing Native Target Bindings
 
-This operation is new in the development tree preparing version 0.1.2. It is not available in published v0.1.1.
+This operation is available starting with adapter version 0.1.2.
 
 ## Problem and contract
 
@@ -19,7 +19,7 @@ src/orbitfabric_openobsw_opensvf_adapter/schemas/existing-target-profile-v0.3.sc
 ```
 
 Its kind is `orbitfabric.openobsw_opensvf.existing_target_binding_profile`, version `0.3-existing-target-candidate` (profile instances `0.2.0`). The prior
-v0.2 schema is not accepted by this candidate. The profile pins native commits,
+v0.2 schema is not accepted by this version. The profile pins native commits,
 not an adapter base commit. Binding artifact version is `r1.08-candidate`;
 adapter identity is established by the identified wheel and actual module digests. See `examples/04-existing-target-bindings/` for the two test profiles.
 
@@ -52,15 +52,15 @@ python tools/guarded_execution/supported_runner.py \
 Only a current `GUARDED_EXECUTION_PASS` receipt with exit zero admits the attempt.
 The frozen oracle covers only the reviewed profiles, not arbitrary future missions.
 
-Both native roots must be clean Git worktrees at the commits declared in the profile. The process environment is the adapter-specific source-selection convention. It remains a candidate interface, not a new generic Core operation-input role. Its scope and pins are explicit.
+Both native roots must be clean Git worktrees at the commits declared in the profile. The process environment is the adapter-specific source-selection convention. It is an adapter-specific interface, not a new generic Core operation-input role. Its scope and pins are explicit.
 
-The operation must refuse missing native roots, commit drift, dirty tracked sources, incompatible semantic mapping and unsupported profile shape. Use a fresh, exclusive output path outside all input/native roots. The adapter entrypoint rejects occupied destinations before reset or parsing, stages the binding, checks the artifact digest, and publishes the result last. The host guard admits the two reviewed reference lanes. Raw Core Manager remains outside that protection and may create output parents before dispatch or report a stale result after refusal. The consolidated qualification workflow checks these properties. Its first remote execution remains pending. Successful binding is **not** an authorization to leave SAFE or proof of original wire-TM custody.
+The operation must refuse missing native roots, commit drift, dirty tracked sources, incompatible semantic mapping and unsupported profile shape. Use a fresh, exclusive output path outside all input/native roots. The adapter entrypoint rejects occupied destinations before reset or parsing, stages the binding, checks the artifact digest, and publishes the result last. The host guard admits the two reviewed reference lanes. Raw Core Manager remains outside that protection and may create output parents before dispatch or report a stale result after refusal. The consolidated qualification workflow checks these properties. Successful binding is **not** an authorization to leave SAFE or proof of original wire-TM custody.
 
 ## Proof and limitations
 
 The R1-06 unified local replay built a candidate wheel and Release Descriptor, installed it with Adapter Manager in an isolated `local.lab` state, verified all five Manager dimensions, executed two independent Core Mission Models, checked resulting bindings (4 G1, 2 power), passed 27 synthetic adapter tests and produced a conformant failed Integration Result for a deliberately corrupted target ID. Its experiment-side reader separately executed adapter-bound live S12/HK1/HK3/S5 control. The experiment's three-valued readiness policy is **not part of this adapter**.
 
-The operation has not been through the full adapter product CI, public release and independent greenfield acceptance. Existing `project` and `verification_projection` operations retain their already-published compatibility boundaries; this candidate does not widen them.
+The consolidated adapter CI checks the two reference binding lanes. Existing `project` and `verification_projection` operations retain their established compatibility boundaries; version 0.1.2 does not widen them. Independent PoC reproduction is a separate activity, not a claim of this adapter.
 
 ### Native input integrity
 

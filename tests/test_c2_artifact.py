@@ -68,7 +68,7 @@ class C2Tests(unittest.TestCase):
 
     def test_wrong_metadata(self):
         self.wheel = make_wheel(self.root, lambda e, i: e.update({
-            i + 'METADATA': b'Name: other\nVersion: 0.1.2.dev0\n'}))
+            i + 'METADATA': b'Name: other\nVersion: 0.1.2\n'}))
         self.reject()
 
     def test_changed_dependency_metadata(self):

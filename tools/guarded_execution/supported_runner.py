@@ -20,7 +20,7 @@ from orbitfabric.adapter_manager.manager import AdapterManager
 from guarded_execution import GuardRejected, canonical, execute_guarded, read, sha
 
 GUARD_SHA = 'b37141f691b296d6771a85774ac7ef07bbef6b54f68bed568af357c92ff6cc0b'
-ORACLE_SHA = '69becd5feb19e28c202b1747951ffdefc4986a9e52e7bdde346d62dc21f30fc1'
+ORACLE_SHA = '5b0361cea7b850655fb86955f840bc9f58c7ab3ffe1422be1bf4e8159eae421e'
 ORACLE_DIR = 'R108C31B_SEMANTIC_ORACLE'
 HERE = Path(__file__).resolve().parent
 

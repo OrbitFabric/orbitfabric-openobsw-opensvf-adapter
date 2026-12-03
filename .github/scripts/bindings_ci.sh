@@ -7,7 +7,7 @@ ORACLE="$ROOT/R108C31B_SEMANTIC_ORACLE.zip"
 ORACLE_ROOT="$ROOT/R108C31B_SEMANTIC_ORACLE"
 curl --fail --location --proto '=https' --proto-redir '=https' --silent --show-error \
   --output "$ORACLE" "$ORBITFABRIC_QUALIFICATION_ORACLE_URL"
-printf '%s  %s\n' '69becd5feb19e28c202b1747951ffdefc4986a9e52e7bdde346d62dc21f30fc1' "$ORACLE" | sha256sum -c -
+printf '%s  %s\n' '5b0361cea7b850655fb86955f840bc9f58c7ab3ffe1422be1bf4e8159eae421e' "$ORACLE" | sha256sum -c -
 python - "$ORACLE" "$ROOT" <<'PY'
 import sys,zipfile
 with zipfile.ZipFile(sys.argv[1]) as z: z.extractall(sys.argv[2])

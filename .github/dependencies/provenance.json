@@ -10,10 +10,21 @@
     "reference_wheel_sha256": "e92768e9daff786b2f1c288a06c8340b7d67531f00fb4636e5ec79c49b85bf43",
     "scope": "Original historical outputs reproduced; only source.mission_dir and dependent provenance hashes changed."
   },
+  "historical_release_version": {
+    "previous_inventory_sha256": "e118cb58f7414f5cd60ebc3caa8d1a2c7419a54e858029e21c087d8a057a6c20",
+    "previous_version": "0.1.2.dev0",
+    "release_version": "0.1.2",
+    "scope": "Expected bytes derived from previously accepted portable outputs by exact version fields and dependent hashes only."
+  },
   "native_archive": "abf784a8b712f4c662fa44d45277a9b5df15c7f58d8ac83aa2761dd6b242dddd",
   "oracle_original_local_sha256": "2e19b5cdfe7162876fa5d9d02c308a14197f0e1a39d6d8bd66b88b837f0a49a3",
   "oracle_reference_seal_sha256": "88860a482c4b382f96505d753f92230644cf2c4fd99a56e1d7a27a63ae63b0fb",
-  "oracle_sha256": "69becd5feb19e28c202b1747951ffdefc4986a9e52e7bdde346d62dc21f30fc1",
+  "oracle_sha256": "5b0361cea7b850655fb86955f840bc9f58c7ab3ffe1422be1bf4e8159eae421e",
+  "oracle_v2": {
+    "previous_archive_sha256": "69becd5feb19e28c202b1747951ffdefc4986a9e52e7bdde346d62dc21f30fc1",
+    "release_version": "0.1.2",
+    "scope": "Only exact expected adapter version changes; all frozen reference files and seal unchanged."
+  },
   "scope": "Hash-locked local resolutions admitted as candidate inputs; CI must acquire the exact bytes and prove actual installations. Public path-neutral oracle v1 authorized 2026-12-02; original private archive is retained unchanged.",
   "source_archive": "6161357caa6c1c93365c19593b2ddd3d73eb85d97341da1be78f3224cc8e57e2",
   "source_editable_build_dependency": {

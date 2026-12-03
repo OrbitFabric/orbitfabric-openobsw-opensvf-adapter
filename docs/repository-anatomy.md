@@ -70,7 +70,7 @@ verification_projection
 
 `project` consumes the Core Integration Input Set and Projection Profile. `verification_projection` additionally binds one explicit Scenario resource.
 
-The unreleased candidate also advertises `existing_target_bindings`. It has its
+Version 0.1.2 also advertises `existing_target_bindings`. It has its
 own versioned profile and read-only native-source selection boundary. See
 [Existing Native Target Bindings](existing-target-bindings.md). It is not a
 published capability of v0.1.1.

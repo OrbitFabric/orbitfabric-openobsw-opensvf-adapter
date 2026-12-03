@@ -87,7 +87,7 @@ class OperationTests(unittest.TestCase):
                     self.assertEqual(result["inputs"]["operation_inputs"], [])
                     self.assertEqual(manifest["sources"]["core_input_set_sha256"], "f" * 64)
                     self.assertTrue(manifest["no_new_allocations"])
-                    self.assertEqual(result["adapter"]["version"], "0.1.2.dev0")
+                    self.assertEqual(result["adapter"]["version"], "0.1.2")
                     self.assertEqual(manifest["version"], "r1.08-candidate")
                     self.assertEqual(manifest["profile"]["version"], "0.2.0")
                     self.assertNotIn("adapter_source_baseline_commit", manifest["sources"])

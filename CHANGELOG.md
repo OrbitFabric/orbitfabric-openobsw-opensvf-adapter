@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.1.2)
+## 0.1.2
 
 - Add `existing_target_bindings`, a separate read-only operation and profile for existing native parameter/event mappings.
 - Preserve the historical projection operations and their target compatibility claims.

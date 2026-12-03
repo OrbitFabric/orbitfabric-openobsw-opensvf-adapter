@@ -1,6 +1,6 @@
-"""Experimental Core-conformant operation: bind existing OpenOBSW native resources.
+"""Core-conformant operation: bind existing OpenOBSW native resources.
 
-This is a non-released v0.1.2.dev0 candidate. Requires explicit, pinned,
+Requires explicit, pinned,
 read-only native checkouts via OPENOBSW_ROOT and OPENSVF_ROOT. It must not be
 confused with proof of native campaign execution or original wire-TM custody.
 """

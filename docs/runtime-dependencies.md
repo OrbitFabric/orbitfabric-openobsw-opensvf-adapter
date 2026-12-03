@@ -35,7 +35,7 @@ The `verification_projection` operation additionally validates the supplied Scen
 
 Because that operation intentionally uses the OrbitFabric runtime, the adapter declares the Core dependency explicitly. It does not rely on an ambient host installation merely because Adapter Manager launched the managed environment.
 
-For the unreleased 0.1.2.dev0 candidate, the same historical Core commit is also
+For version 0.1.2, the same historical Core commit is also
 pinned by the SHA-256 of its source ZIP. This is a transitional exception: the
 commit is six commits beyond the v1.2.0 tag despite reporting version 1.2.0.
 Do not replace it by an unconstrained nominal version or the tag. A changed

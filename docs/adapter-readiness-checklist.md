@@ -35,7 +35,7 @@ Confirm that:
 - runtime dependencies are explicit;
 - installation does not depend on ambient `PYTHONPATH` or a source checkout.
 
-The published release evidence demonstrates these properties. For the unreleased candidate, require the canonical wheel package checks and isolated installed lifecycle in the consolidated qualification workflow.
+The published release evidence demonstrates these properties. For version 0.1.2, require the canonical wheel package checks and isolated installed lifecycle in the consolidated qualification workflow.
 
 ## 3. Core integration contract
 

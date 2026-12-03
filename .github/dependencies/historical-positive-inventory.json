@@ -10,8 +10,8 @@
     },
     "integration_result.json": {
       "kind": "file",
-      "sha256": "1f3c2b1d0e3cbdc8fcb795850ea7c7e4bbe671a4ba5322bb47e02e0c104caf05",
-      "size": 11988
+      "sha256": "7e01c6ae0a4221c7c3fc727b66e3d7811171310bfce066c92a631536e72ce786",
+      "size": 11983
     },
     "obsw_srdb_contribution": {
       "kind": "directory"
@@ -45,8 +45,8 @@
   "verification_projection": {
     "integration_result.json": {
       "kind": "file",
-      "sha256": "0229aa936ebab6a3b95d53752544b9a418c4cdb95d377171215762db76861038",
-      "size": 14765
+      "sha256": "afcf081aed04170e970839a92a3cb242f1e74f75e784069f4e72a16664648f19",
+      "size": 14760
     },
     "verification_projection": {
       "kind": "directory"
@@ -64,7 +64,7 @@
     },
     "verification_projection/opensvf/materialization_manifest.json": {
       "kind": "file",
-      "sha256": "bf37bec97a970299332b628ae8d8aa5b530082b344a5e897ebc7b6fc8aa926af",
+      "sha256": "12d2cd56686528f99fc438ef499d45ced225806c728405070a41fba7e48938be",
       "size": 1932
     },
     "verification_projection/opensvf/opensvf": {
@@ -80,13 +80,13 @@
     },
     "verification_projection/opensvf/procedures/verification_projection_procedure.py": {
       "kind": "file",
-      "sha256": "b13ce97377a8b8c3c0b45d79423703da106f4bc0fa1c123b063382fd18e6a828",
+      "sha256": "bc7d6cd8bd2703e9b74eb4c789fab23522f627a4fae5f061ca240944c7119245",
       "size": 1017
     },
     "verification_projection/verification_projection_plan.json": {
       "kind": "file",
-      "sha256": "9afaca926c36ab98b43d1ae01574941ec274ca5972f5a4af8b4eea5014eda631",
-      "size": 5169
+      "sha256": "58cb548966bc4e297284721d528564211d87e6983498814d40a9b238129bfaa9",
+      "size": 5164
     }
   }
 }

@@ -32,7 +32,7 @@ These layers are intentionally independent. A downstream-native failure is not r
 
 ## Main checks
 
-The unreleased 0.1.2.dev0 candidate consolidates acceptance into `ci.yml`
+Version 0.1.2 consolidates acceptance into `ci.yml`
 (workflow **Adapter qualification**). The published v0.1.1 release is unchanged.
 The two source jobs run Python 3.11 and 3.12, adapter consistency and editable
 identity checks, pytest, Ruff (`src tests tools`, excluding the separately tested
@@ -189,7 +189,7 @@ The provider-neutral candidate release proof retains the canonical logical ident
 
 ```text
 github.com/OrbitFabric:orbitfabric/openobsw-opensvf
-release 0.1.2.dev0 (unreleased)
+release 0.1.2
 ```
 
 through:
@@ -218,7 +218,7 @@ SHA256SUMS
 
 and verifies that no canonical `adapter-project-lock.json` is emitted in that mode.
 
-## Guarded native bindings and installed negatives (candidate)
+## Guarded native bindings and installed negatives
 
 The `bindings-and-negatives` job uses the separately pinned new native pair
 (OpenOBSW v0.20 / OpenSVF v1.3.0). It runs the supported host guard for the two
@@ -230,9 +230,9 @@ reader replay is an adapter compatibility regression; it does not run the PoC
 simulator or qualify a spacecraft recovery decision.
 
 The maintainer authorized the public path-neutral oracle v1 and disclosure of
-derived CI evidence on 2026-12-02. Publish the exact fixture asset and configure
+derived CI evidence on 2026-12-02. Fixture v2 preserves the reference data and admits version 0.1.2. Configure
 `ORBITFABRIC_QUALIFICATION_ORACLE_URL` as a repository Actions variable. Missing
-or changed material fails the job. See the [candidate release review](releases/0.1.2.dev0-review.md).
+or changed material fails the job. See the [release notes](releases/0.1.2.md).
 
 ## Debugging by layer
 

@@ -2,7 +2,7 @@
 
 Integration adapter connecting [OrbitFabric](https://github.com/OrbitFabric/orbitfabric) mission contracts with the native integration and validation surfaces of [OpenOBSW](https://github.com/lipofefeyt/openobsw) and [OpenSVF](https://github.com/lipofefeyt/opensvf).
 
-**Version status:** This development tree (`0.1.2.dev0`) prepares the next release, `0.1.2`. The current published release is [v0.1.1](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/releases/tag/v0.1.1), available through the [OrbitFabric Adapter Catalog](https://github.com/OrbitFabric/orbitfabric-adapter-catalog). Existing native target bindings are new in this development tree; they are not available in v0.1.1. See the [release checklist](docs/releases/0.1.2.dev0-review.md) for acceptance status.
+**Version:** 0.1.2. See [release notes](docs/releases/0.1.2.md) for scope and qualification. Install the exact version through the [OrbitFabric Adapter Catalog](https://github.com/OrbitFabric/orbitfabric-adapter-catalog) once its release is published and indexed.
 
 ## What the adapter does
 
@@ -33,7 +33,7 @@ The repository provides four product examples:
 1. [Mission Contract Projection](docs/examples/mission-contract-projection.md): Mission Model to C contract and additive SRDB contribution.
 2. [Scenario Verification Projection](docs/examples/scenario-verification-projection.md): Scenario to OpenSVF-native assets.
 3. [Closed-Loop Ping](docs/examples/closed-loop-ping.md): native OpenOBSW simulator and OpenSVF campaign execution.
-4. [Existing Native Target Bindings](examples/04-existing-target-bindings/README.md): read-only association with existing SRDB definitions using two independent example models. Requires the new adapter version; the supported guard and reference fixture are documented in the [bindings guide](docs/existing-target-bindings.md).
+4. [Existing Native Target Bindings](examples/04-existing-target-bindings/README.md): read-only association with existing SRDB definitions using two independent example models. Requires adapter 0.1.2; the supported guard and reference fixture are documented in the [bindings guide](docs/existing-target-bindings.md).
 
 The first three examples retain the historical target baseline. The fourth uses a separate pinned native pair; it does not generate or execute a SIL campaign.
 
@@ -42,9 +42,9 @@ The first three examples retain the historical target baseline. The fourth uses 
 | Scope | OrbitFabric Core | OpenOBSW | OpenSVF |
 | --- | --- | --- | --- |
 | Historical projection and native verification | `4377d6656c62aa1dc19a7ed81d2de872b6b22ccd` | `44ceb71a016f0541ff7a0aa74191e13bafdb59c1` (`obsw-srdb` 0.1.0) | `667d3eadcb0bbd7814ac324b99946c4ed2f11f23` (1.0.0) |
-| Existing native target bindings (development) | Core input producer 1.3.0 `d0206f11d31922581a05b96ee76d05bf7b0d6870` for the two reference models; adapter runtime `4377d665...` | `a4c56715cbf57e34d7812b71a4d5f32cf9285b18` (v0.20) | `9bf3f3a29696f695a6406080ad4436cb4a5154fc` (v1.3.0) |
+| Existing native target bindings | Core input producer 1.3.0 `d0206f11d31922581a05b96ee76d05bf7b0d6870` for the two reference models; adapter runtime `4377d665...` | `a4c56715cbf57e34d7812b71a4d5f32cf9285b18` (v0.20) | `9bf3f3a29696f695a6406080ad4436cb4a5154fc` (v1.3.0) |
 
-The second row describes the binding regression scope only, not a wider compatibility claim for `project` or `verification_projection`. The new development tree has local qualification evidence; its consolidated CI and release acceptance remain pending. See [Runtime Dependencies](docs/runtime-dependencies.md) and [Integration Coverage](docs/integration-coverage.md).
+The second row describes the binding regression scope only, not a wider compatibility claim for `project` or `verification_projection`. The consolidated qualification workflow verifies these claims for the exact built version. See [Runtime Dependencies](docs/runtime-dependencies.md) and [Integration Coverage](docs/integration-coverage.md).
 
 ## Develop or contribute
 

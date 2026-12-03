@@ -2,7 +2,7 @@
 
 ## Install the current published release
 
-Core [v1.4.0](https://github.com/OrbitFabric/orbitfabric/releases/tag/v1.4.0), GitHub Release Source [v0.1.0](https://github.com/OrbitFabric/orbitfabric-github-release-source/releases/tag/v0.1.0) and this adapter [v0.1.1](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/releases/tag/v0.1.1) were published on 2026-09-25. The exact adapter Release Descriptor is indexed in the canonical Catalog. Their product publication does not promote Core-owned adapter lifecycle or integration contracts from candidate maturity. No PyPI publication is assumed.
+Use published Core [v1.4.0](https://github.com/OrbitFabric/orbitfabric/releases/tag/v1.4.0), GitHub Release Source [v0.1.0](https://github.com/OrbitFabric/orbitfabric-github-release-source/releases/tag/v0.1.0) and adapter version 0.1.2 after its exact Release Descriptor is published and indexed in the canonical Catalog. Product publication does not promote Core-owned lifecycle or integration contracts from candidate maturity. No PyPI publication is assumed.
 
 Use the published Core installation manifest and exact adapter version:
 
@@ -10,16 +10,16 @@ Use the published Core installation manifest and exact adapter version:
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r https://github.com/OrbitFabric/orbitfabric/releases/download/v1.4.0/orbitfabric-install.txt
-orbitfabric adapter install openobsw-opensvf --version 0.1.1
+orbitfabric adapter install openobsw-opensvf --version 0.1.2
 orbitfabric adapter list
 orbitfabric adapter verify <instance-id>
 ```
 
-The installed identity is `github.com/OrbitFabric:orbitfabric/openobsw-opensvf@0.1.1`. No repository clone, manual adapter download or Project Lock is required for this Catalog-based path. Use `--catalog-revision <40-character-commit-sha>` to pin the Catalog, or `--catalog ./catalog.json` for a local snapshot. A matching `v0.1.1` repository tag or source archive supplies example inputs and runner scripts without changing the installed release bytes. Publication does not alone establish a separate external clean-environment end-to-end acceptance for this coordinated version.
+The installed identity is `github.com/OrbitFabric:orbitfabric/openobsw-opensvf@0.1.2`. No repository clone, manual adapter download or Project Lock is required for this Catalog-based path. Use `--catalog-revision <40-character-commit-sha>` to pin the Catalog, or `--catalog ./catalog.json` for a local snapshot. A matching `v0.1.2` repository tag or source archive supplies example inputs and runner scripts without changing the installed release bytes. Publication does not alone establish a separate external clean-environment end-to-end acceptance for this coordinated version.
 
 ## Historical manual installation reference
 
-The instructions below preserve the separately accepted historical `v0.1.0` explicit-source installation baseline. They are not the current `v0.1.1` Catalog-based onboarding path. Historical FAROTECH Source Coordinates and their published artifacts remain unchanged.
+The instructions below preserve the separately accepted historical `v0.1.0` explicit-source installation baseline. They are not the `v0.1.2` Catalog-based onboarding path. Historical FAROTECH Source Coordinates and their published artifacts remain unchanged.
 
 This guide is for **users of the adapter**.
 
@@ -210,7 +210,7 @@ The current release projects only the documented executable subset. Unsupported 
 
 ## 8. Try the product examples
 
-The published v0.1.1 supports three progressive examples. The development tree also includes [Existing Native Target Bindings](existing-target-bindings.md), which requires the new adapter version and is not part of this historical walkthrough:
+Version 0.1.2 supports the three historical examples and [Existing Native Target Bindings](existing-target-bindings.md). Example 04 requires version 0.1.2 and is not part of this historical walkthrough:
 
 | Example | What it proves |
 | --- | --- |
@@ -218,7 +218,7 @@ The published v0.1.1 supports three progressive examples. The development tree a
 | [Scenario Verification Projection](examples/scenario-verification-projection.md) | Scenario intent -> explicit Verification Projection Plan and OpenSVF-native assets |
 | [Closed-Loop Ping](examples/closed-loop-ping.md) | Generated artifacts -> OpenOBSW `obsw_sim` -> native OpenSVF campaign -> CampaignReport |
 
-For this historical `v0.1.0` walkthrough, obtain the matching repository source archive or `v0.1.0` tag **only to access the example inputs and runner scripts**. For current `v0.1.1` onboarding, use the corresponding `v0.1.1` source archive. In either case, do not install the adapter from that checkout.
+For this historical `v0.1.0` walkthrough, obtain the matching repository source archive or `v0.1.0` tag **only to access the example inputs and runner scripts**. For `v0.1.2` onboarding, use the corresponding `v0.1.2` source archive. In either case, do not install the adapter from that checkout.
 
 With `ORBITFABRIC_ADAPTER_INSTANCE_ID` set, the example runners use the already-installed Adapter Manager instance.
 

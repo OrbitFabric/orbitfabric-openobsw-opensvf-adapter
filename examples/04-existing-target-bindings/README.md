@@ -1,6 +1,6 @@
 # Example 04 - Reusing existing native SRDB targets
 
-Requires the new adapter version (`0.1.2.dev0` development tree). This example verifies read-only bindings and does not execute a SIL campaign.
+Requires adapter version 0.1.2. This example verifies read-only bindings and does not execute a SIL campaign.
 
 This folder has two independent, declarative binding profiles consumed by the *same* `existing_target_bindings` operation:
 
