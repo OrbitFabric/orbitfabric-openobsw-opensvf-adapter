@@ -3,9 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from .. import __version__
+
 INTEGRATION_ID = "orbitfabric-openobsw-opensvf"
 ADAPTER_ID = INTEGRATION_ID
-ADAPTER_VERSION = "0.1.1"
+ADAPTER_VERSION = __version__
 RESULT_VERSION = "0.2-candidate"
 PROFILE_VERSION = "0.1-candidate"
 PROFILE_SCHEMA_VERSION = "0.1-candidate"

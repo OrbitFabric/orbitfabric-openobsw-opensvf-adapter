@@ -20,6 +20,10 @@ def _construct_mapping(
     mapping: dict[Any, Any] = {}
     for key_node, value_node in node.value:
         key = loader.construct_object(key_node, deep=deep)
+        try:
+            hash(key)
+        except TypeError as exc:
+            raise ValueError("Unsupported YAML mapping key: key is not hashable") from exc
         if key in mapping:
             raise ValueError(f"Duplicate YAML mapping key: {key}")
         mapping[key] = loader.construct_object(value_node, deep=deep)
@@ -32,10 +36,23 @@ UniqueKeyLoader.add_constructor(
 )
 
 
-def load_json(path: Path) -> dict[str, Any]:
+def read_document(path: Path) -> bytes:
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        if not path.is_file():
+            raise OSError(f"Expected regular input file: {path}")
+        return path.read_bytes()
+    except OSError as exc:
+        raise AdapterFailure(
+            "OFI-INPUT-DOCUMENT-001",
+            "input_compatibility",
+            f"Cannot read document {path}: {exc}",
+        ) from exc
+
+
+def parse_json_document(data: bytes, path: Path) -> dict[str, Any]:
+    try:
+        value = json.loads(data.decode("utf-8"))
+    except (UnicodeError, json.JSONDecodeError) as exc:
         raise AdapterFailure(
             "OFI-INPUT-DOCUMENT-001",
             "input_compatibility",
@@ -48,6 +65,10 @@ def load_json(path: Path) -> dict[str, Any]:
             f"Expected JSON object document: {path}",
         )
     return value
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    return parse_json_document(read_document(path), path)
 
 
 def load_yaml(path: Path) -> dict[str, Any]:

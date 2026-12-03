@@ -4,7 +4,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .io import canonical_input_set_sha256, load_json, resolve_contained_file, sha256_file
+from .io import (
+    canonical_input_set_sha256,
+    parse_json_document,
+    read_document,
+    resolve_contained_file,
+    sha256_bytes,
+)
 from .model import INPUT_SET_VERSION, AdapterFailure
 
 SURFACE_SPECS = {
@@ -38,6 +44,17 @@ class CoreInputSet:
     relationship_manifest: dict[str, Any]
     model_summary: dict[str, Any] | None
     entities: dict[tuple[str, str], dict[str, Any]]
+    manifest_sha256: str
+    captured_files: tuple[tuple[Path, str], ...]
+
+    def verify_unchanged(self) -> None:
+        for path, digest in self.captured_files:
+            if sha256_bytes(read_document(path)) != digest:
+                raise AdapterFailure(
+                    "OFI-INPUT-DIGEST-001",
+                    "input_compatibility",
+                    f"Core input changed after acquisition: {path}",
+                )
 
     @property
     def mission(self) -> dict[str, str]:
@@ -102,7 +119,10 @@ def _mission_identity(payload: dict[str, Any]) -> tuple[str | None, str | None]:
 
 def load_core_input_set(manifest_path: Path) -> CoreInputSet:
     manifest_path = manifest_path.resolve()
-    manifest = load_json(manifest_path)
+    manifest_bytes = read_document(manifest_path)
+    manifest_digest = sha256_bytes(manifest_bytes)
+    captured = [(manifest_path, manifest_digest)]
+    manifest = parse_json_document(manifest_bytes, manifest_path)
     if manifest.get("kind") != "orbitfabric.integration_input_set":
         raise AdapterFailure(
             "OFI-INPUT-MANIFEST-001",
@@ -212,7 +232,8 @@ def load_core_input_set(manifest_path: Path) -> CoreInputSet:
                 f"Invalid available surface record for {role}",
             )
         surface_path = resolve_contained_file(root, path, code="OFI-INPUT-SURFACE-001")
-        actual_sha = sha256_file(surface_path)
+        surface_bytes = read_document(surface_path)
+        actual_sha = sha256_bytes(surface_bytes)
         if actual_sha != declared_sha:
             raise AdapterFailure(
                 "OFI-INPUT-SURFACE-002",
@@ -222,7 +243,8 @@ def load_core_input_set(manifest_path: Path) -> CoreInputSet:
                     f"computed {actual_sha}"
                 ),
             )
-        payload = load_json(surface_path)
+        payload = parse_json_document(surface_bytes, surface_path)
+        captured.append((surface_path, actual_sha))
         if payload.get(identity_field) != kind:
             raise AdapterFailure(
                 "OFI-INPUT-SURFACE-001",
@@ -290,4 +312,6 @@ def load_core_input_set(manifest_path: Path) -> CoreInputSet:
         relationship_manifest=payloads["relationship_manifest"],
         model_summary=model_summary,
         entities=entities,
+        manifest_sha256=manifest_digest,
+        captured_files=tuple(captured),
     )

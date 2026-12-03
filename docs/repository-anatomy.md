@@ -29,8 +29,8 @@ The wheel owns its Integration Package Manifest and adapter-owned Profile schema
 ```text
 src/orbitfabric_openobsw_opensvf_adapter/integration_package.json
 src/orbitfabric_openobsw_opensvf_adapter/cli.py
-src/orbitfabric_openobsw_opensvf_adapter/input_set.py
-src/orbitfabric_openobsw_opensvf_adapter/result.py
+src/orbitfabric_openobsw_opensvf_adapter/adapter/core_input.py
+src/orbitfabric_openobsw_opensvf_adapter/adapter/result.py
 ```
 
 These components consume Core Integration Input Set surfaces, expose supported operations and emit Core-conformant Integration Results.
@@ -39,8 +39,8 @@ These components consume Core Integration Input Set surfaces, expose supported o
 
 ```text
 src/orbitfabric_openobsw_opensvf_adapter/schemas/
-src/orbitfabric_openobsw_opensvf_adapter/profile.py
-src/orbitfabric_openobsw_opensvf_adapter/projection.py
+src/orbitfabric_openobsw_opensvf_adapter/adapter/profile.py
+src/orbitfabric_openobsw_opensvf_adapter/adapter/projection.py
 src/orbitfabric_openobsw_opensvf_adapter/resources/
 examples/profile.yaml
 ```
@@ -70,7 +70,10 @@ verification_projection
 
 `project` consumes the Core Integration Input Set and Projection Profile. `verification_projection` additionally binds one explicit Scenario resource.
 
-A capability is advertised only when the corresponding implementation and Result semantics are lifecycle-tested.
+Version 0.1.2 also advertises `existing_target_bindings`. It has its
+own versioned profile and read-only native-source selection boundary. See
+[Existing Native Target Bindings](existing-target-bindings.md). It is not a
+published capability of v0.1.1.
 
 ## Conformance and tests
 
@@ -135,6 +138,10 @@ tools/build_release_bundle.py
 ```
 
 Automation covers lint, tests, Core conformance, wheel ownership, documentation, downstream-native compatibility, installed lifecycle, release construction, Project Lock checks, publisher-only release construction and evidence retention.
+The candidate adds `.github/dependencies/` for the reviewed role locks and gate map,
+`.github/scripts/ci_support.py` and `acceptance.py` for canonical handoff and
+aggregation, and `tools/guarded_execution/` for the supported host-side runner.
+These are repository qualification tools, not adapter wheel runtime modules.
 
 ## Historical PoC boundary
 

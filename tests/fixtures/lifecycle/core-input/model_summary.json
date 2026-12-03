@@ -1,0 +1,226 @@
+{
+  "boundaries": {
+    "contains_entity_index": false,
+    "contains_ground_behavior": false,
+    "contains_plugin_api": false,
+    "contains_relationship_manifest": false,
+    "contains_runtime_behavior": false,
+    "core_derived_report": true,
+    "source_of_truth": "mission_model"
+  },
+  "counts": {
+    "autonomous_actions": 0,
+    "command_sources": 0,
+    "commandability_rules": 0,
+    "commands": 1,
+    "contact_profiles": 0,
+    "contact_windows": 0,
+    "data_products": 0,
+    "downlink_flows": 0,
+    "events": 2,
+    "faults": 1,
+    "link_profiles": 0,
+    "mode_transitions": 2,
+    "modes": 3,
+    "packets": 1,
+    "payloads": 0,
+    "policies": 1,
+    "recovery_intents": 0,
+    "spacecraft": 1,
+    "subsystems": 2,
+    "telemetry": 1
+  },
+  "domains": [
+    {
+      "count": 1,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Spacecraft",
+      "id": "spacecraft",
+      "present": true,
+      "required": true,
+      "source_file": "spacecraft.yaml"
+    },
+    {
+      "count": 2,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Subsystems",
+      "id": "subsystems",
+      "present": true,
+      "required": true,
+      "source_file": "subsystems.yaml"
+    },
+    {
+      "count": 3,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Modes",
+      "id": "modes",
+      "present": true,
+      "required": true,
+      "source_file": "modes.yaml"
+    },
+    {
+      "count": 2,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Mode Transitions",
+      "id": "mode_transitions",
+      "present": true,
+      "required": true,
+      "source_file": "modes.yaml"
+    },
+    {
+      "count": 1,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Telemetry",
+      "id": "telemetry",
+      "present": true,
+      "required": true,
+      "source_file": "telemetry.yaml"
+    },
+    {
+      "count": 1,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Commands",
+      "id": "commands",
+      "present": true,
+      "required": true,
+      "source_file": "commands.yaml"
+    },
+    {
+      "count": 2,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Events",
+      "id": "events",
+      "present": true,
+      "required": true,
+      "source_file": "events.yaml"
+    },
+    {
+      "count": 1,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Faults",
+      "id": "faults",
+      "present": true,
+      "required": true,
+      "source_file": "faults.yaml"
+    },
+    {
+      "count": 1,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Packets",
+      "id": "packets",
+      "present": true,
+      "required": true,
+      "source_file": "packets.yaml"
+    },
+    {
+      "count": 1,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Policies",
+      "id": "policies",
+      "present": true,
+      "required": true,
+      "source_file": "policies.yaml"
+    },
+    {
+      "count": 0,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Payloads",
+      "id": "payloads",
+      "present": false,
+      "required": false,
+      "source_file": "payloads.yaml"
+    },
+    {
+      "count": 0,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Data Products",
+      "id": "data_products",
+      "present": false,
+      "required": false,
+      "source_file": "data_products.yaml"
+    },
+    {
+      "count": 0,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Contact Profiles",
+      "id": "contact_profiles",
+      "present": false,
+      "required": false,
+      "source_file": "contacts.yaml"
+    },
+    {
+      "count": 0,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Link Profiles",
+      "id": "link_profiles",
+      "present": false,
+      "required": false,
+      "source_file": "contacts.yaml"
+    },
+    {
+      "count": 0,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Contact Windows",
+      "id": "contact_windows",
+      "present": false,
+      "required": false,
+      "source_file": "contacts.yaml"
+    },
+    {
+      "count": 0,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Downlink Flows",
+      "id": "downlink_flows",
+      "present": false,
+      "required": false,
+      "source_file": "contacts.yaml"
+    },
+    {
+      "count": 0,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Command Sources",
+      "id": "command_sources",
+      "present": false,
+      "required": false,
+      "source_file": "commandability.yaml"
+    },
+    {
+      "count": 0,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Commandability Rules",
+      "id": "commandability_rules",
+      "present": false,
+      "required": false,
+      "source_file": "commandability.yaml"
+    },
+    {
+      "count": 0,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Autonomous Actions",
+      "id": "autonomous_actions",
+      "present": false,
+      "required": false,
+      "source_file": "commandability.yaml"
+    },
+    {
+      "count": 0,
+      "count_provenance": "loaded_mission_model",
+      "display_name": "Recovery Intents",
+      "id": "recovery_intents",
+      "present": false,
+      "required": false,
+      "source_file": "commandability.yaml"
+    }
+  ],
+  "kind": "orbitfabric.model_summary",
+  "mission": {
+    "id": "openobsw-opensvf-lifecycle",
+    "model_version": "0.1.0",
+    "name": "OpenOBSW/OpenSVF Adapter Lifecycle Fixture"
+  },
+  "orbitfabric_version": "1.2.0",
+  "source": {
+    "mission_dir": "tests/fixtures/lifecycle/mission"
+  },
+  "summary_version": "0.1"
+}

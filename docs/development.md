@@ -29,24 +29,19 @@ Use this direct command for adapter development, debugging and source-tree regre
 Run before opening a pull request:
 
 ```bash
-ruff check .
+ruff check src tests tools --exclude tools/guarded_execution
 python tools/check_adapter_consistency.py
 pytest -q
 python -m build --wheel
 mkdocs build --strict
 ```
 
-The permanent CI adds stronger controls for:
-
-```text
-Python 3.11 / 3.12
-OpenOBSW / SRDB native compatibility
-OpenSVF native compatibility
-installed Adapter Manager lifecycle
-release / Project Lock proof
-product examples through Adapter Manager
-native closed-loop evidence
-```
+The local commands are fast developer checks, not release acceptance. The candidate
+qualification workflow uses pinned role-specific environments, one canonical wheel,
+and installed, native, example, guarded binding and release controls. See
+[Testing and Conformance](testing-and-conformance.md) for the exact qualification
+boundary. The byte-pinned host guard has its own regressions; its exclusion from
+Ruff is explicit, not a claim that all repository tooling is lint-clean.
 
 ## Development ownership boundary
 

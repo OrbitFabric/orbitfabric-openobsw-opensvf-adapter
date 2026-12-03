@@ -177,3 +177,12 @@ src/orbitfabric_openobsw_opensvf_adapter/schemas/profile-0.1.schema.json
 Those target-specific settings include the choices required to project supported telemetry, commands, events, housekeeping and verification expectations without duplicating Core semantic authority.
 
 See [Projection Profile and Bindings](projection-profile-and-bindings.md).
+
+## Existing native target bindings
+
+The adapter registers the operation in `integration_package.json`
+with **zero additional operation inputs**, as required by the current Core
+`0.2-candidate` contract. The normal Core Integration Input Set and the
+explicit binding Profile remain required. Native checkout paths are supplied
+by `OPENOBSW_ROOT` and `OPENSVF_ROOT` and are verified against Profile pins;
+this is an adapter-specific native-source selection convention, not a new Core input role. See [Existing Native Target Bindings](existing-target-bindings.md) for scope and supported execution.

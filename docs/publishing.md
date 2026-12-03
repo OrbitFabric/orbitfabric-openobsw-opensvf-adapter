@@ -1,6 +1,6 @@
 # Maintainer / Publisher Guide
 
-Current published release: [`v0.1.1`](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/releases/tag/v0.1.1) (2026-09-25). See [0.1.1 release notes](releases/0.1.1.md). Sections explicitly labeled `v0.1.0` preserve historical publisher evidence and its original FAROTECH release identity.
+This guide covers version [0.1.2](releases/0.1.2.md). Sections explicitly labeled `v0.1.0` preserve historical publisher evidence and its original FAROTECH release identity.
 
 This section is for maintainers preparing, proving and publishing an adapter release.
 
@@ -72,6 +72,15 @@ product examples through Adapter Manager
 native closed-loop evidence where claimed
 ```
 
+For version 0.1.2, require the consolidated workflow's
+`qualification-summary` on the exact tested source and wheel; the prior local
+qualification is not a substitute. Retain the canonical artifact and acceptance
+record. Before merging, update obsolete required-check names in the main branch
+ruleset to the verified final aggregate check. Preserve PR, deletion and
+non-fast-forward protections; do not disable protection to get a green merge.
+A new accepted main commit still requires its own qualification before release.
+See [0.1.2 release notes](releases/0.1.2.md) for scope.
+
 Do not publish from a pull-request synthetic merge ref or from an unreviewed working tree.
 
 The reusable publication sequence and boundaries are documented in [Release Lifecycle](release-lifecycle.md).
@@ -101,7 +110,7 @@ From an accepted source commit:
 python -m build --wheel
 
 python tools/build_release_bundle.py \
-  --wheel dist/orbitfabric_openobsw_opensvf_adapter-0.1.1-py3-none-any.whl \
+  --wheel dist/orbitfabric_openobsw_opensvf_adapter-0.1.2-py3-none-any.whl \
   --authority github.com/OrbitFabric \
   --publisher orbitfabric \
   --name openobsw-opensvf \
@@ -110,7 +119,7 @@ python tools/build_release_bundle.py \
 
 This produces the publisher-owned Release Descriptor and checksum summary.
 
-The command above describes the published `v0.1.1` release construction lane. For any future release, use the matching accepted source, version and artifact identity rather than reusing either `v0.1.0` or `v0.1.1` publication bytes.
+For version 0.1.2 use the exact canonical wheel and descriptor from the accepted main CI run; the construction command documents the publisher interface. Do not rebuild or reuse earlier release bytes for publication.
 
 ## Publication and final acceptance
 
@@ -131,7 +140,7 @@ For `v0.1.0`, that path has been completed successfully.
 
 ## Current consumer acquisition boundary
 
-The published Core `v1.4.0` and GitHub Release Source `v0.1.0` support Catalog-based exact-release selection and provider acquisition, including this published adapter `v0.1.1`:
+The published Core `v1.4.0` and GitHub Release Source `v0.1.0` support Catalog-based exact-release selection and provider acquisition, including this adapter once the selected release is indexed:
 
 ```text
 Core Catalog exact selection

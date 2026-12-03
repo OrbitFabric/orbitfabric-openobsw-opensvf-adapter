@@ -1,0 +1,240 @@
+{
+  "boundaries": {
+    "contains_full_loaded_model": true,
+    "contains_ground_behavior": false,
+    "contains_plugin_api": false,
+    "contains_runtime_behavior": false,
+    "contains_source_locations": false,
+    "contains_structured_diagnostics": true,
+    "contains_studio_api": false,
+    "contains_yaml_ast": false,
+    "core_derived_report": true,
+    "read_only": true,
+    "source_of_truth": "mission_model"
+  },
+  "diagnostics": [],
+  "kind": "orbitfabric.mission_snapshot",
+  "mission": {
+    "id": "openobsw-opensvf-lifecycle",
+    "model_version": "0.1.0",
+    "name": "OpenOBSW/OpenSVF Adapter Lifecycle Fixture"
+  },
+  "model": {
+    "commandability": {
+      "autonomous_actions": [],
+      "recovery_intents": [],
+      "rules": [],
+      "sources": []
+    },
+    "commands": [
+      {
+        "allowed_modes": [
+          "NOMINAL",
+          "SAFE"
+        ],
+        "arguments": [],
+        "description": "Minimal lifecycle command used to validate the OpenOBSW/OpenSVF command path.",
+        "emits": [
+          "obc.ping_requested"
+        ],
+        "expected_effects": {
+          "no_state_change": true
+        },
+        "id": "obc.ping",
+        "preconditions": null,
+        "requires_ack": true,
+        "risk": "low",
+        "target": "obc",
+        "timeout_ms": 500
+      }
+    ],
+    "contacts": {
+      "contact_profiles": [],
+      "contact_windows": [],
+      "downlink_flows": [],
+      "link_profiles": []
+    },
+    "data_products": [],
+    "events": [
+      {
+        "description": "Ping command was accepted by the lifecycle command path.",
+        "downlink_priority": "low",
+        "id": "obc.ping_requested",
+        "persistence": "store",
+        "severity": "info",
+        "source": "obc"
+      },
+      {
+        "description": "OBC bus voltage exceeded the lifecycle warning threshold.",
+        "downlink_priority": "high",
+        "id": "eps.voltage_out_of_bounds",
+        "persistence": "store_and_downlink",
+        "severity": "warning",
+        "source": "eps"
+      }
+    ],
+    "faults": [
+      {
+        "condition": {
+          "debounce_samples": 3,
+          "event": null,
+          "occurrences": null,
+          "operator": ">",
+          "telemetry": "eps.obc.bus_voltage_mv",
+          "value": 3500,
+          "window_s": null
+        },
+        "description": "OBC bus voltage exceeds the lifecycle warning threshold for three consecutive samples.",
+        "emits": [
+          "eps.voltage_out_of_bounds"
+        ],
+        "id": "eps.voltage_out_of_bounds_fault",
+        "recovery": {
+          "auto_commands": [],
+          "mode_transition": "SAFE"
+        },
+        "severity": "warning",
+        "source": "eps"
+      }
+    ],
+    "mode_transitions": [
+      {
+        "description": "Transition after successful initialization.",
+        "from": "BOOT",
+        "reason": "boot_completed",
+        "to": "NOMINAL"
+      },
+      {
+        "description": "Transition after voltage telemetry leaves the accepted operating envelope.",
+        "from": "NOMINAL",
+        "reason": "voltage_out_of_bounds",
+        "to": "SAFE"
+      }
+    ],
+    "modes": {
+      "BOOT": {
+        "description": "Initial boot and system initialization.",
+        "initial": true
+      },
+      "NOMINAL": {
+        "description": "Standard lifecycle operational mode.",
+        "initial": false
+      },
+      "SAFE": {
+        "description": "Protective mode entered after critical or unsafe conditions.",
+        "initial": false
+      }
+    },
+    "packets": [
+      {
+        "description": "Minimal housekeeping packet carrying the lifecycle OBC bus voltage telemetry.",
+        "id": "obc_hk",
+        "max_payload_bytes": 256,
+        "name": "OBC Housekeeping Packet",
+        "period": "1s",
+        "telemetry": [
+          "eps.obc.bus_voltage_mv"
+        ],
+        "type": "json"
+      }
+    ],
+    "payloads": [],
+    "policies": {
+      "command_risk": {
+        "allowed_values": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ]
+      },
+      "downlink_priority": {
+        "allowed_values": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ]
+      },
+      "event_severity": {
+        "allowed_values": [
+          "info",
+          "warning",
+          "error",
+          "critical"
+        ]
+      },
+      "persistence": {
+        "allowed_values": [
+          "none",
+          "store",
+          "downlink_only",
+          "store_and_downlink"
+        ]
+      },
+      "telemetry_criticality": {
+        "allowed_values": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ]
+      }
+    },
+    "spacecraft": {
+      "class": "cubesat",
+      "form_factor": "1U",
+      "id": "openobsw-opensvf-lifecycle",
+      "mission_type": "technology_demonstrator",
+      "model_version": "0.1.0",
+      "name": "OpenOBSW/OpenSVF Adapter Lifecycle Fixture"
+    },
+    "subsystems": [
+      {
+        "criticality": "critical",
+        "description": "Minimal onboard computer domain used by the adapter lifecycle fixture.",
+        "id": "obc",
+        "name": "On-Board Computer",
+        "type": "core"
+      },
+      {
+        "criticality": "critical",
+        "description": "Minimal power domain used by the adapter lifecycle fixture.",
+        "id": "eps",
+        "name": "Electrical Power System",
+        "type": "subsystem"
+      }
+    ],
+    "telemetry": [
+      {
+        "criticality": "high",
+        "description": "Minimal lifecycle telemetry parameter representing the OBC bus voltage in raw millivolts.",
+        "downlink_priority": "high",
+        "enum": null,
+        "id": "eps.obc.bus_voltage_mv",
+        "limits": {
+          "critical_high": null,
+          "critical_low": null,
+          "warning_high": 3500.0,
+          "warning_low": null
+        },
+        "name": "OBC Bus Voltage",
+        "persistence": "store_and_downlink",
+        "quality": {
+          "default": "good",
+          "required": true
+        },
+        "sampling": "1Hz",
+        "source": "eps",
+        "type": "uint16",
+        "unit": "mV"
+      }
+    ]
+  },
+  "orbitfabric_version": "1.2.0",
+  "result": "loaded",
+  "snapshot_version": "0.1-candidate",
+  "source": {
+    "mission_dir": "tests/fixtures/lifecycle/mission"
+  }
+}

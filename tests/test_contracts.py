@@ -19,9 +19,12 @@ def test_manifest_conforms_to_core_contract() -> None:
 
     validate_manifest(manifest)
 
-    assert {item["id"] for item in manifest["operations"]} == {
+    operation_ids = [item["id"] for item in manifest["operations"]]
+    assert len(operation_ids) == 3  # Reject duplicates, not just missing operations.
+    assert set(operation_ids) == {
         "project",
         "verification_projection",
+        "existing_target_bindings",
     }
     assert manifest["execution"]["protocol"] == "orbitfabric.adapter_cli.v1"
 

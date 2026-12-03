@@ -118,7 +118,7 @@ The Project Lock belongs to the consuming project and is not published as a cano
 
 ## OpenOBSW / SRDB native evidence
 
-The `target-compatibility-openobsw` CI job pins OpenOBSW commit:
+The historical `historical-obsw` qualification control pins OpenOBSW commit:
 
 ```text
 44ceb71a016f0541ff7a0aa74191e13bafdb59c1
@@ -132,7 +132,7 @@ This evidence answers a target-specific question distinct from Core conformance:
 
 ## OpenSVF native evidence
 
-The `target-compatibility-opensvf` CI job pins OpenSVF commit:
+The historical `historical-svf` qualification control pins OpenSVF commit:
 
 ```text
 667d3eadcb0bbd7814ac324b99946c4ed2f11f23

@@ -215,3 +215,15 @@ Later versions may widen verification projection one semantic family at a time. 
 ## Policy note
 
 This is an OrbitFabric-maintained stable adapter release candidate. The matrix is therefore treated as a maturity input before publication, even though Integration Coverage is not a generic Core conformance requirement.
+
+## Existing native target bindings
+
+The new operation extends coverage to read-only association with existing target definitions. The historical projection coverage counts above are unchanged and refer to a different operation and baseline.
+
+| Capability | Scope | Evidence status |
+| --- | --- | --- |
+| Existing native parameter and event binding | Scalar, enum and event mappings, HK offsets, representation and limits | Local G1 and Power binding qualification |
+| Installed execution | Adapter Manager, supported guard, exact native pins and structured failure | Local installed qualification; consolidated CI pending |
+| Thermal observation and assessment | Consumer use of the binding artifact | Separate PoC evidence; not adapter campaign generation |
+
+See the [existing-target guide](../docs/existing-target-bindings.md) for supported scope.

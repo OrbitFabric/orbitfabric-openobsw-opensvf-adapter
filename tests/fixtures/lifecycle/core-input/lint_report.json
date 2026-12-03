@@ -1,0 +1,24 @@
+{
+  "findings": [],
+  "loaded": {
+    "commands": 1,
+    "events": 2,
+    "faults": 1,
+    "mode_transitions": 2,
+    "modes": 3,
+    "packets": 1,
+    "spacecraft": 1,
+    "subsystems": 2,
+    "telemetry": 1
+  },
+  "mission": "openobsw-opensvf-lifecycle",
+  "model_version": "0.1.0",
+  "result": "passed",
+  "summary": {
+    "errors": 0,
+    "info": 0,
+    "warnings": 0
+  },
+  "tool": "orbitfabric-lint",
+  "version": "1.2.0"
+}

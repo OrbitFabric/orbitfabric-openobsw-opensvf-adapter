@@ -24,29 +24,38 @@ rm -rf "$work"
 mkdir -p "$evidence" "$wheelhouse" "$release_dir"
 
 cd "$root"
-rm -rf dist
-python -m build --wheel
-wheel="$(realpath "$(find "$root/dist" -maxdepth 1 -name '*.whl' -print -quit)")"
-test -n "$wheel"
+wheel="$(python tools/candidate_artifact.py --dist "${CANDIDATE_DIR:?}" \
+  --sha256 "${CANDIDATE_SHA256:?}")"
 
 orbitfabric export integration-input-set \
   "$fixture/mission" \
   --output-dir "$core_input"
 test -f "$core_input/integration_input_manifest.json"
 
-python -m pip download --dest "$wheelhouse" "$wheel"
-python -m pip download --dest "$wheelhouse" "hatchling>=1.24"
+if [[ -n "${OF_CI_MANAGED_LINKS:-}" ]]; then
+  cp -a "$OF_CI_MANAGED_LINKS/." "$wheelhouse/"
+else
+  python -m pip download --dest "$wheelhouse" "$wheel"
+  python -m pip download --dest "$wheelhouse" "hatchling>=1.24"
+fi
 test -n "$(find "$wheelhouse" -maxdepth 1 -type f -print -quit)"
 
+authority=local.adapter.test
+if [[ -n "${OF_CI_ROOT:-}" ]]; then authority=github.com/OrbitFabric; fi
 python tools/build_release_bundle.py \
   --wheel "$wheel" \
-  --authority local.adapter.test \
+  --expected-wheel-sha256 "$CANDIDATE_SHA256" \
+  --authority "$authority" \
   --publisher orbitfabric \
   --name openobsw-opensvf \
   --output-dir "$release_dir"
 
 descriptor="$release_dir/adapter-release.json"
 descriptor_sha="$(sha256sum "$descriptor" | awk '{print $1}')"
+if [[ -n "${OF_CI_ROOT:-}" ]]; then
+  cmp "$descriptor" "$OF_CANDIDATE_DESCRIPTOR"
+  test "$descriptor_sha" = "$OF_DESCRIPTOR_SHA256"
+fi
 cp "$descriptor" "$evidence/release-descriptor.json"
 cp "$core_input/integration_input_manifest.json" "$evidence/core-input-manifest.json"
 sha256sum "$wheel" > "$evidence/adapter-wheel.sha256"
@@ -73,12 +82,30 @@ print("INSTANCE_ID=" + record["instance_id"])
 print("INSTALLED_MANIFEST=" + record["manifest_path"])
 PY
 source "$work/install-env"
+if [[ -n "${OF_CI_ROOT:-}" ]]; then
+  python "$root/.github/scripts/ci_support.py" verify-managed "$INSTANCE_ID" "$wheel" "$evidence/managed-before.json"
+  python "$root/.github/scripts/ci_support.py" snapshot "$INSTANCE_ID" "$evidence/identity-before.json"
+fi
 
 rm -f "$wheel" "$descriptor"
-rm -rf "$wheelhouse"
-rm -rf "$root/src"
+rm -rf "$wheelhouse" "$release_dir" "$root/src"
 test ! -e "$wheel"
+test ! -e "$descriptor"
+test ! -e "$wheelhouse"
+test ! -e "$release_dir"
 test ! -d "$root/src"
+if [[ -n "${OF_CI_ROOT:-}" ]]; then
+  test "$CANDIDATE_DIR" = "$OF_CI_ROOT/candidate"
+  test "$OF_CI_MANAGED_LINKS" = "$OF_CI_ROOT/managed-links"
+  rm -rf "$CANDIDATE_DIR" "$OF_CI_MANAGED_LINKS" "$OF_CI_ROOT/links"
+  unset OF_CI_MANAGED_LINKS PIP_FIND_LINKS PIP_CONSTRAINT PIP_REPORT
+  test ! -e "$CANDIDATE_DIR"
+  test ! -e "$OF_CI_ROOT/managed-links"
+  test ! -e "$OF_CI_ROOT/links"
+  python "$root/.github/scripts/ci_support.py" snapshot "$INSTANCE_ID" "$evidence/identity-after.json"
+  cmp "$evidence/identity-before.json" "$evidence/identity-after.json"
+  printf '%s\n' "$root/src" "$CANDIDATE_DIR" "$wheelhouse" "$release_dir"     "$OF_CI_ROOT/managed-links" "$OF_CI_ROOT/links" > "$evidence/removed-acquisition-paths.txt"
+fi
 
 cd /tmp
 PYTHONPATH= orbitfabric adapter verify "$INSTANCE_ID" --json \
@@ -218,6 +245,10 @@ cp "$verification_output/verification_projection/verification_projection_plan.js
 cp "$verification_output/verification_projection/opensvf/materialization_manifest.json" \
   "$evidence/opensvf-materialization-manifest.json"
 
+if [[ -n "${OF_CI_ROOT:-}" ]]; then
+  python "$root/.github/scripts/ci_support.py" snapshot "$INSTANCE_ID" "$evidence/identity-final.json"
+  cmp "$evidence/identity-before.json" "$evidence/identity-final.json"
+fi
 orbitfabric adapter remove "$INSTANCE_ID" --json | tee "$evidence/remove.json"
 orbitfabric adapter list --json | tee "$evidence/final-inventory.json"
 EVIDENCE="$evidence" python - <<'PY'
@@ -230,3 +261,15 @@ inventory = json.loads(
 )
 assert inventory == []
 PY
+
+if [[ -n "${OF_CI_ROOT:-}" ]]; then
+  EVIDENCE="$evidence" INSTANCE_ID="$INSTANCE_ID" python - <<'PY'
+import json, os
+from pathlib import Path
+root=Path(os.environ['EVIDENCE'])
+installed=json.loads((root/'install.json').read_text())
+removed=json.loads((root/'remove.json').read_text())
+assert installed['instance_id']==removed['instance_id']==os.environ['INSTANCE_ID']
+assert not Path(installed['install_root']).exists()
+PY
+fi

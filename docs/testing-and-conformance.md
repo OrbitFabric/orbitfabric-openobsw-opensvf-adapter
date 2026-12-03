@@ -32,16 +32,23 @@ These layers are intentionally independent. A downstream-native failure is not r
 
 ## Main checks
 
-The Python 3.11 and 3.12 CI matrix runs:
+Version 0.1.2 consolidates acceptance into `ci.yml`
+(workflow **Adapter qualification**). The published v0.1.1 release is unchanged.
+The two source jobs run Python 3.11 and 3.12, adapter consistency and editable
+identity checks, pytest, Ruff (`src tests tools`, excluding the separately tested
+byte-pinned guard), and MkDocs strict. They do not produce candidate wheels.
 
-```text
-ruff check .
-python tools/check_adapter_consistency.py
-pytest -q
-python -m build --wheel
-wheel packaged-asset verification
-mkdocs build --strict
-```
+`canonical-build` builds one wheel and release-only descriptor from the tested
+commit/tree. Every installed consumer verifies the exact handoff. The independent
+rebuild compares bytes; it is not a second candidate. `qualification-summary`
+joins the actual current-attempt GitHub job conclusions to sealed evidence for all
+16 logical gates. Rerun **all** jobs after a failure, not only failed jobs. Pages
+remains a separate documentation workflow.
+
+Dependency locks and their provenance live in `.github/dependencies/`. They
+control qualification environments rather than redefine public compatibility.
+A green summary is necessary for acceptance of the tested commit, not sufficient
+for release publication. The consolidated workflow has not yet been executed.
 
 The adapter consistency check cross-checks:
 
@@ -107,7 +114,7 @@ This proves the actual Core-to-adapter boundary rather than relying only on hand
 
 ## OpenOBSW / SRDB target-native compatibility
 
-The `target-compatibility-openobsw` job pins OpenOBSW commit:
+The historical OpenOBSW control (`historical-obsw`, in `historical-native-and-examples`) pins OpenOBSW commit:
 
 ```text
 44ceb71a016f0541ff7a0aa74191e13bafdb59c1
@@ -132,7 +139,7 @@ This is stronger than checking YAML syntax or comparing golden files.
 
 ## OpenSVF target-native compatibility
 
-The `target-compatibility-opensvf` job pins OpenSVF commit:
+The historical OpenSVF control (`historical-svf`, in `historical-native-and-examples`) pins OpenSVF commit:
 
 ```text
 667d3eadcb0bbd7814ac324b99946c4ed2f11f23
@@ -150,16 +157,18 @@ The control:
 6. verifies OpenSVF discovers the generated `Procedure` subclass;
 7. verifies the Procedure identity and title retain Scenario provenance.
 
-The pre-flight control passes with zero OpenSVF validation warnings.
-
-This job intentionally does not call `CampaignRunner.run()`. Full campaign execution requires the selected OpenOBSW binary and any runtime/physics dependencies of the chosen OpenSVF configuration, so that is a separate runtime evidence claim.
+The historical pre-flight control requires zero OpenSVF validation warnings.
+The pre-flight check itself does not call `CampaignRunner.run()`. The separately
+retained product Example 03 exercises the bounded native closed-loop ping. This
+is not a general claim of runtime or physics compatibility.
 
 ## Installed lifecycle
 
-The permanent CI proves the wheel works after installation into an Adapter Manager managed environment:
+The permanent CI is designed to prove the canonical wheel works after installation
+into an Adapter Manager managed environment:
 
 ```text
-build exact wheel
+consume canonical wheel
     -> install
     -> inventory
     -> verify
@@ -176,18 +185,18 @@ This is deliberately stronger than an editable install or a shared development e
 
 ## Release proof
 
-The provider-neutral release proof verifies the stable identity:
+The provider-neutral candidate release proof retains the canonical logical identity:
 
 ```text
 github.com/OrbitFabric:orbitfabric/openobsw-opensvf
-release 0.1.0
+release 0.1.2
 ```
 
 through:
 
 ```text
-build exact wheel
-    -> build Release Descriptor
+consume canonical wheel
+    -> verify canonical Release Descriptor
     -> build Project Lock
     -> initial MISSING
     -> install exact release
@@ -208,6 +217,22 @@ SHA256SUMS
 ```
 
 and verifies that no canonical `adapter-project-lock.json` is emitted in that mode.
+
+## Guarded native bindings and installed negatives
+
+The `bindings-and-negatives` job uses the separately pinned new native pair
+(OpenOBSW v0.20 / OpenSVF v1.3.0). It runs the supported host guard for the two
+admitted binding profiles, tests current negative results and input/output custody,
+and checks the exact installed instance before removal. The reviewed semantic
+oracle is external, mandatory, digest-bound and has no raw Manager fallback.
+See [Existing Native Target Bindings](existing-target-bindings.md). Its frozen
+reader replay is an adapter compatibility regression; it does not run the PoC
+simulator or qualify a spacecraft recovery decision.
+
+The maintainer authorized the public path-neutral oracle v1 and disclosure of
+derived CI evidence on 2026-12-02. Fixture v2 preserves the reference data and admits version 0.1.2. Configure
+`ORBITFABRIC_QUALIFICATION_ORACLE_URL` as a repository Actions variable. Missing
+or changed material fails the job. See the [release notes](releases/0.1.2.md).
 
 ## Debugging by layer
 

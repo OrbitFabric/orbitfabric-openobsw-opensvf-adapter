@@ -1,0 +1,72 @@
+{
+  "package": "orbitfabric_openobsw_opensvf_adapter",
+  "distribution": "orbitfabric-openobsw-opensvf-adapter",
+  "integration_id": "orbitfabric-openobsw-opensvf",
+  "entrypoint": {
+    "orbitfabric-openobsw-opensvf": "orbitfabric_openobsw_opensvf_adapter.cli:main"
+  },
+  "operations": {
+    "project": "0.1-candidate",
+    "verification_projection": "0.1-candidate",
+    "existing_target_bindings": "0.3-existing-target-candidate"
+  },
+  "profile_schemas": {
+    "0.1-candidate": "schemas/profile-0.1.schema.json",
+    "0.3-existing-target-candidate": "schemas/existing-target-profile-v0.3.schema.json"
+  },
+  "plan_schema": "schemas/verification-projection-plan-0.1.schema.json",
+  "profiles": {
+    "examples/profile.yaml": [
+      "project",
+      "verification_projection"
+    ],
+    "examples/04-existing-target-bindings/g1-native-existing.yaml": [
+      "existing_target_bindings"
+    ],
+    "examples/04-existing-target-bindings/power-native-existing.yaml": [
+      "existing_target_bindings"
+    ],
+    "tests/fixtures/existing_target_bindings/profiles/g1-native-existing.yaml": [
+      "existing_target_bindings"
+    ],
+    "tests/fixtures/existing_target_bindings/profiles/power-native-existing.yaml": [
+      "existing_target_bindings"
+    ]
+  },
+  "package_files": [
+    "__init__.py",
+    "adapter/__init__.py",
+    "adapter/artifact_support.py",
+    "adapter/artifacts.py",
+    "adapter/baseline.py",
+    "adapter/cli.py",
+    "adapter/core_input.py",
+    "adapter/coverage.py",
+    "adapter/existing_target_binding_v2.py",
+    "adapter/existing_target_bindings_operation.py",
+    "adapter/flight_contract.py",
+    "adapter/io.py",
+    "adapter/model.py",
+    "adapter/native_source.py",
+    "adapter/opensvf_materializer.py",
+    "adapter/output_custody.py",
+    "adapter/preflight.py",
+    "adapter/profile.py",
+    "adapter/projection.py",
+    "adapter/result.py",
+    "adapter/srdb_contribution.py",
+    "adapter/target.py",
+    "adapter/verification_plan.py",
+    "adapter/verification_projector.py",
+    "cli.py",
+    "integration_package.json",
+    "resources/opensvf/verification_spacecraft.yaml",
+    "resources/target_baselines/openobsw-0.7.0-obsw-srdb-0.1.0-reference.json",
+    "schemas/existing-target-profile-v0.3.schema.json",
+    "schemas/profile-0.1.schema.json",
+    "schemas/verification-projection-plan-0.1.schema.json"
+  ],
+  "schema_mirrors": {
+    "tests/fixtures/existing_target_bindings/docs/existing-target-profile.schema.json": "schemas/existing-target-profile-v0.3.schema.json"
+  }
+}

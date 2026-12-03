@@ -1,6 +1,6 @@
 # Adapter Identity
 
-Current published release: [`v0.1.1`](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/releases/tag/v0.1.1) (2026-09-25). See [release notes](releases/0.1.1.md). The prior `v0.1.0` release retains its historical FAROTECH identity and published bytes.
+This page describes version [0.1.2](releases/0.1.2.md). The earlier releases retain their original identities and published bytes, including the historical FAROTECH identity of v0.1.0.
 
 The OpenOBSW/OpenSVF adapter uses several related identities. They are intentionally kept distinct because package identity, execution identity, logical product identity and release-source identity serve different contracts.
 
@@ -56,19 +56,19 @@ This identity is intended to survive ordinary changes in repository location or 
 
 ## Version
 
-The current published release version is:
+The version described by this source tree is:
 
 ```text
-0.1.1
+0.1.2
 ```
 
-The version is aligned between `pyproject.toml`, the Integration Package Manifest and the runtime adapter identity used in Integration Results.
+For each built version, `pyproject.toml`, the Integration Package Manifest and runtime adapter identity used in Integration Results must agree.
 
 The earlier PoC baseline and `0.1.0.dev0` productization baseline remain historical evidence. Their version labels do not redefine this stable release.
 
 ## Source Coordinate
 
-The current post-migration `v0.1.1` release source uses:
+The post-migration release source uses:
 
 ```text
 authority = github.com/OrbitFabric
@@ -138,7 +138,7 @@ release construction
     authority = github.com/OrbitFabric
     publisher = orbitfabric
     name = openobsw-opensvf
-    release_version = 0.1.1
+    release_version = 0.1.2
 ```
 
 Run:
