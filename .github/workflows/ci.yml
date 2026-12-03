@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - review/r108-adapter-qualification
   workflow_dispatch:
 permissions:
   contents: read
